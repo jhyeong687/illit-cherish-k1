@@ -8,7 +8,7 @@ ILLIT 〈Cherish (My Love)〉의 영상 모션캡처와 ROBOTIS AI Sapiens K1 Re
 - [지지 발 보정 측정](assets/contact-refinement.json)
 - [공식 K1 Rev.1 학습 설정 사전 검증](assets/training-preflight.json)
 
-왼쪽 안무 영상과 오른쪽 MuJoCo 참조 재생은 공통 타임라인을 사용한다. 오른쪽에서 바닥 높이만 정렬한 참조와 지지 발을 보정한 참조를 바꿔 볼 수 있다. 관절점은 같은 원본 프레임에서 실제 ViTPose가 반환한 좌표와 신뢰도다. 로컬 참조 두 개와 Studio 영상 입력을 검증했다. CYCLO Studio의 모션 생성과 GPU 학습은 실행 전이다.
+왼쪽 안무 영상과 오른쪽 MuJoCo 참조 재생은 공통 타임라인을 사용한다. 오른쪽에서 바닥 높이만 정렬한 참조와 지지 발을 보정한 참조를 바꿔 볼 수 있다. 관절점은 같은 원본 프레임에서 실제 ViTPose가 반환한 좌표와 신뢰도다. 전체 8초는 로컬 참조이며, 첫 CYCLO Studio Mimic은 생성 검사에 통과한 2.4초 킥 구간을 사용한다.
 
 프로젝트는 정적 HTML/CSS/JavaScript를 사용한다. 영상 전환과 탐색까지 로컬로 확인할 때는 GitHub Pages와 같이 HTTP 바이트 범위 요청을 지원하는 정적 서버를 사용한다.
 
