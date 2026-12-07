@@ -61,9 +61,9 @@ ViTPose의 426×77 관절점 전부를 저장했다. 관절점 신뢰도 10·50�
 | 1기 서울대 SHAPE | K1으로 ATEEZ 〈Bad〉 안무를 실물에서 시연했다. 공개 영상에서 결과를 확인했고, 공개된 영상만으로 동일한 입력이나 학습 설정을 재현할 수 있는지는 확인하지 못했다. |
 | 1기 연세대 RoboIN | 태권도 영상에 GVHMR 또는 GEM-X, GMR 리타게팅, PPO를 사용했다. 잘못된 FPS, 발 높이, 관절 속도를 훈련 전에 검사한 사례를 참고해 Cherish의 50Hz 변환과 발 위치, 좌측 무릎 속도를 확인했다. |
 | 로보티즈 CORTIS 〈REDRED〉 | GEM-X → SOMA → K1 23관절 → BeyondMimic. 우리 로컬 추출과 리타게팅은 이 공식 흐름을 따른다. 공식 시연은 학습과 실물까지 완료했고, Cherish는 시뮬레이터 입력을 구성하고 검증했다. |
-| OH! GYM! 2기 | 로보티즈 공식 페이지에는 가천대 iRASC, 서울대 SHAPE, 한양대 CAI_LAB, 서울과기대 RnD가 훈련 중으로 표시된다. 같은 춤 데이터와 학습 설정, 대조 결과를 함께 공개한 2기 사례는 확인하지 못했다. |
+| OH! GYM! 2기 쇼케이스 | 로보티즈 공식 페이지에 Stray Kids 챌린지, 〈NEON〉 도입부, 아일릿 〈체포하겠어〉 K1 영상이 있다. 아일릿 영상은 〈Cherish〉와 다른 곡이다. 영상에서 학습 설정과 보정 대조 결과는 확인할 수 없었다. |
 
-[OH! GYM! 공식 기록](https://www.robotis.com/ko/project/ohgym.php) · [서울대 SHAPE 안무 영상](https://www.youtube.com/watch?v=bZfO50X7K4s) · [연세대 RoboIN 코드](https://github.com/verithm/robotis-ohgym-roboin) · [RoboIN 검사 코드](https://github.com/verithm/robotis-ohgym-roboin/blob/b52599ea526c3f6e80ef019f5a3517e1ed86c646/scripts/gate_reference_motion.py) · [로보티즈 REDRED 기술 기록](https://docs.robotis.com/technical-story/ai-sapiens-building-humanoid-skills/)
+[OH! GYM! 공식 기록](https://www.robotis.com/ko/project/ohgym.php) · [서울대 SHAPE 안무 영상](https://www.youtube.com/watch?v=bZfO50X7K4s) · [2기 쇼케이스의 아일릿 커버](https://www.youtube.com/shorts/C5OV92MLRmE) · [연세대 RoboIN 코드](https://github.com/verithm/robotis-ohgym-roboin) · [RoboIN 검사 코드](https://github.com/verithm/robotis-ohgym-roboin/blob/b52599ea526c3f6e80ef019f5a3517e1ed86c646/scripts/gate_reference_motion.py) · [로보티즈 REDRED 기술 기록](https://docs.robotis.com/technical-story/ai-sapiens-building-humanoid-skills/)
 
 ### 로컬 수정과 다시 확인한 실패
 
