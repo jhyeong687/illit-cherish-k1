@@ -137,6 +137,45 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .replay-caption p { margin-top: .45rem; color: #e5cbe0; line-height: 1.7; }
 .training { background: var(--tint); }
 .training-layout { display: grid; grid-template-columns: 1.1fr .8fr; gap: 1.6rem clamp(1.2rem, 5vw, 5rem); }
+.run-overview {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.05rem clamp(1.4rem, 5vw, 5rem); align-items: center;
+  background: #24242e; color: #fbf6ff; border: 1px solid #555366;
+  padding: clamp(1.15rem, 3vw, 2.6rem); margin-bottom: 1.5rem;
+}
+.run-progress h3 { font-size: 1rem; color: #f2d3e9; letter-spacing: -.025em; }
+.run-numbers { display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; align-items: end; margin-block: .55rem .7rem; }
+.run-numbers strong { font-family: var(--mono); font-size: clamp(1.65rem, 3.5vw, 3.3rem); line-height: 1; letter-spacing: -.06em; }
+.run-numbers strong span, .run-numbers > span { color: #e2c5df; font-size: .86rem; letter-spacing: 0; }
+.run-progress progress { width: 100%; height: .55rem; accent-color: var(--pink); }
+.run-progress p { font-size: .82rem; color: #d9d0df; margin-top: .8rem; }
+.run-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.1rem; }
+.run-stats > div { border-top: 1px solid #615668; padding-top: .55rem; }
+.run-stats dt { color: #e2c5df; font-size: .84rem; }
+.run-stats dd { font-family: var(--mono); letter-spacing: -.04em; font-size: clamp(1.08rem, 2.2vw, 1.78rem); font-weight: 600; }
+.studio-videos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.45rem); margin-bottom: clamp(2.3rem, 5vw, 4.7rem); }
+.studio-video { min-width: 0; background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
+.studio-video video { aspect-ratio: 1512 / 780; background: #15151d; }
+.studio-video figcaption { align-items: start; padding: 1rem; }
+.studio-video figcaption strong { font-size: 1.02rem; }
+.studio-video figcaption p { color: #ded0e1; line-height: 1.65; margin-top: .35rem; }
+.studio-video figcaption a { flex: none; color: var(--pink); font: 700 .8rem var(--mono); min-height: 28px; }
+.training-notes h3 { font-size: clamp(1.25rem, 2.5vw, 2rem); letter-spacing: -.055em; }
+.training-notes .record-links { margin-top: 1.35rem; }
+.mimic-steps { margin: .6rem 0 0; padding-left: 1.15rem; line-height: 1.75; color: var(--muted); }
+.mimic-steps li + li { margin-top: .6rem; }
+.mimic-steps strong { color: var(--ink); }
+.checkpoint { min-width: 0; }
+.checkpoint table { margin-top: 1rem; }
+.studio-attempts { background: var(--paper); }
+.attempt-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: 1.6rem clamp(1.2rem, 5vw, 4rem); align-items: start; }
+.attempt-list { border-top: 1px solid #ab8fae; }
+.attempt-list > div { border-bottom: 1px solid var(--line); padding-block: .85rem; }
+.attempt-list dt { font-weight: 800; margin-bottom: .25rem; }
+.attempt-list dd { color: var(--muted); line-height: 1.7; }
+.attempt-list code { font: .84em var(--mono); overflow-wrap: anywhere; color: var(--wine); }
+.attempt-frame { color: #fbf6ff; background: #24242e; border: 1px solid #555366; }
+.attempt-frame img { height: auto; }
 .contact { background: var(--paper); }
 .motion-check { border-collapse: collapse; align-self: start; width: 100%; font-variant-numeric: tabular-nums; }
 .motion-check th, .motion-check td { padding: .72rem .3rem; border-bottom: 1px solid var(--line); text-align: left; font-size: .91rem; }
@@ -172,7 +211,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .hero-image img { aspect-ratio: 1.78; }
   .desktop { display: none; }
   .hero-footer { margin-top: 1rem; }
-  .section-heading, .replay-layout, .training-layout { grid-template-columns: 1fr; }
+  .section-heading, .replay-layout, .training-layout, .run-overview, .studio-videos, .attempt-layout { grid-template-columns: 1fr; }
   .section-heading { gap: .75rem; margin-bottom: 1.4rem; }
   .section-heading > p { max-width: none; }
   .comparison img { aspect-ratio: .75; object-fit: contain; }

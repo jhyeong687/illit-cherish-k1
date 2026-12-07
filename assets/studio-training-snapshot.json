@@ -1,0 +1,56 @@
+{
+  "observed_at_kst": "2026-12-08T00:05:05+09:00",
+  "status": "training",
+  "iterations": 1251,
+  "iteration_target": 5000,
+  "progress_percent": 25.02,
+  "mean_reward": 6.78,
+  "mean_episode_length_steps": 119,
+  "estimated_minutes_remaining_at_observation": 129,
+  "configuration": {
+    "task": "Cyclo-Mimic-K1-Rev1-Custom",
+    "algorithm": "PPO",
+    "framework": "rsl_rl",
+    "gpu": "NVIDIA L4",
+    "seed": 1,
+    "parallel_environments": 4096,
+    "rendered_robots": 16,
+    "rollout_steps_per_environment": 24,
+    "checkpoint_stride": 500,
+    "reference_frames": 119,
+    "reference_fps": 50.0,
+    "physics_step_s": 0.005,
+    "control_step_s": 0.02,
+    "joints": 23,
+    "policy_observation_size": 124
+  },
+  "checkpoints": [
+    {
+      "iteration": 500,
+      "mean_reward": 5.2,
+      "mean_episode_length_steps": 117.56,
+      "time_limit_rate": 0.97
+    },
+    {
+      "iteration": 1000,
+      "mean_reward": 6.55,
+      "mean_episode_length_steps": 119,
+      "time_limit_rate": 0.99
+    }
+  ],
+  "checkpoint_archives_matched_to_source_model": true,
+  "checkpoint_metrics_scope": "Values displayed on the CYCLO Studio training cards.",
+  "evaluation_status": "3D Play policy evaluation pending.",
+  "media": [
+    {
+      "file": "studio-training.mp4",
+      "recorded_at_kst": "2026-12-07T23:50:10+09:00",
+      "type": "live_dashboard"
+    },
+    {
+      "file": "studio-kick-preview.mp4",
+      "recorded_at_kst": "2026-12-07T23:50:31+09:00",
+      "type": "kinematic_reference_preview"
+    }
+  ]
+}

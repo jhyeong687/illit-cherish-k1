@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ILLIT Cherish (My Love)의 실제 안무 영상에서 ViTPose와 GEM-X로 모션을 추출하고 ROBOTIS K1에 옮긴 시뮬레이션 프로젝트.">
+  <meta name="description" content="ILLIT Cherish (My Love)를 영상에서 추출해 ROBOTIS K1으로 옮긴 프로젝트. 8초 참조 보정, CYCLO Mimic 학습 화면과 중간 지표를 기록한다.">
   <meta name="theme-color" content="#9e8da6">
   <title>CHERISH / K1 — 이진형</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=mimic">
   <script defer src="evidence.js"></script>
   <script defer src="site.js?v=contact"></script>
 </head>
@@ -21,7 +21,7 @@
       <a href="#capture">모션 추출</a>
       <a href="#replay">K1 재생</a>
       <a class="artist-mark" href="https://beliftlab.com/artist/profile/ILLIT" aria-label="ILLIT 공식 프로필"><span aria-hidden="true"></span></a>
-      <a href="#training">학습 준비</a>
+      <a href="#training">CYCLO 학습</a>
       <a href="#log">실험 기록</a>
     </nav>
     <a class="source-nav" href="https://github.com/jhyeong687/illit-cherish-k1">GitHub</a>
@@ -34,7 +34,7 @@
         <p class="hero-body">아일릿의 후렴 안무를 영상에서 읽어<br class="desktop"> 로보티즈 K1의 23개 관절에 옮겼다.</p>
         <div class="hero-actions">
           <a class="button solid" href="#replay">K1 영상 보기</a>
-          <a class="quiet" href="#capture">실제 관절점 보기</a>
+          <a class="quiet" href="#training">실제 학습 화면 보기</a>
         </div>
       </div>
       <figure class="hero-image">
@@ -142,26 +142,92 @@
 
     <section id="training" class="section training" aria-labelledby="training-title">
       <div class="section-heading">
-        <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">학습 준비 상태</h2></div>
-        <p>8초 영상 입력은 Studio의 자기 충돌 검사에서 중단됐다. 킥을 담은 실제 영상 2.4초로 다시 생성해 K1 미리보기를 열었다.</p>
+        <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">지금 K1이 배우는 것</h2></div>
+        <p>K1이 아일릿의 2.4초 킥을 따라가도록 제어 정책을 학습 중이다. 목표 자세를 보면서 발을 내딛고 균형을 잡는 관절 명령을 물리 시뮬레이션에서 배운다.</p>
       </div>
-      <div class="training-layout">
-        <dl class="spec">
-          <div><dt>추출 모델</dt><dd>ViTPose SOMA 77 · GEM-X</dd></div>
-          <div><dt>로봇 모델</dt><dd>ROBOTIS AI Sapiens K1 Rev.1</dd></div>
-          <div><dt>로컬 참조</dt><dd>MuJoCo · 50Hz NPZ 및 CSV</dd></div>
-          <div><dt>Studio 생성 결과</dt><dd>2.4초 킥 구간 · 후보 1개</dd></div>
-          <div><dt>학습 상태</dt><dd class="state">2.4초 킥 Mimic · L4 · 목표 5,000회</dd></div>
+
+      <div class="run-overview" aria-labelledby="run-title">
+        <div class="run-progress">
+          <h3 id="run-title">Cherish · 2.4s Kick Mimic</h3>
+          <div class="run-numbers"><strong>1,251<span> / 5,000회</span></strong><span class="mono">25.0%</span></div>
+          <progress max="5000" value="1251" aria-label="기록 시점 학습 진행률">25.0%</progress>
+          <p>학습 중 · <time datetime="2026-12-08T00:05:05+09:00">12월 8일 00:05:05 KST 기록</time></p>
+        </div>
+        <dl class="run-stats">
+          <div><dt>학습 GPU</dt><dd>NVIDIA L4</dd></div>
+          <div><dt>병렬 환경</dt><dd>4,096</dd></div>
+          <div><dt>평균 리워드</dt><dd>6.78</dd></div>
+          <div><dt>평균 에피소드 길이</dt><dd>119 스텝</dd></div>
         </dl>
-        <div class="prep">
-          <h3>8초 참조의 자기 충돌 보정</h3>
-          <p>별도의 로컬 8초 참조에서 팔 관절을 조정했다. 0.5mm가 넘는 자기 관통이 있는 프레임이 70개에서 0개로 줄었고 발목의 경로는 같았다. 동일한 발 보정 효과를 비교하는 실험은 Cyclo MJLab의 K1 Rev.1 BeyondMimic 설정을 사용한다.</p>
-          <div class="record-links">
-            <a class="quiet" href="assets/source-video.mp4">첫 Studio 입력 영상</a>
-            <a class="quiet" href="assets/training-preflight.json">로컬 학습 사전 검증</a>
-            <a class="quiet" href="https://docs.robotis.com/docs/software/cyclo/studio/simulation/">Studio 공식 안내</a>
+      </div>
+
+      <div class="studio-videos">
+        <figure class="studio-video">
+          <video controls playsinline muted preload="metadata" poster="assets/studio-training-poster.webp" aria-label="실제 CYCLO 병렬 학습 대시보드 녹화" aria-describedby="studio-training-caption">
+            <source src="assets/studio-training.mp4" type="video/mp4">
+          </video>
+          <figcaption id="studio-training-caption">
+            <div><strong>병렬 K1 학습 화면</strong><p>화면에 표시되는 16대가 자세를 바꾸는 동안, 서버는 4,096개 환경에서 경험을 모은다. 12월 7일 23:50 KST 녹화.</p></div>
+            <a href="assets/studio-training.mp4" download>MP4 <span aria-hidden="true">↘</span></a>
+          </figcaption>
+        </figure>
+        <figure class="studio-video">
+          <video controls playsinline muted preload="metadata" poster="assets/studio-kick-poster.webp" aria-label="실제 안무와 K1 킥의 CYCLO 참조 미리보기 녹화" aria-describedby="studio-kick-caption">
+            <source src="assets/studio-kick-preview.mp4" type="video/mp4">
+          </video>
+          <figcaption id="studio-kick-caption">
+            <div><strong>원본과 K1 킥 비교</strong><p>왼쪽은 2.4초 입력 영상, 오른쪽은 CYCLO가 만든 참조 자세의 기구학 미리보기다. 훈련 정책은 3D Play에서 별도로 평가한다.</p></div>
+            <a href="assets/studio-kick-preview.mp4" download>MP4 <span aria-hidden="true">↘</span></a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="training-notes">
+        <div class="training-layout">
+          <div>
+            <h3>한 번 학습할 때 하는 일</h3>
+            <ol class="mimic-steps">
+              <li><strong>다음 참조 자세와 현재 상태를 읽는다.</strong> 2.4초 영상에서 만든 119프레임을 50 Hz로 따라간다. 정책은 목표 모션과 몸의 방향, 관절 위치·속도, 직전 명령을 포함한 124개 값을 받아 23개 관절의 목표 위치를 정한다.</li>
+              <li><strong>물리 엔진이 그 명령의 결과를 계산한다.</strong> 정책은 20 ms마다 명령을 내고 물리 엔진은 5 ms마다 진행한다. 발의 접촉과 몸의 움직임에 따라 목표 궤적을 얼마나 잘 따라갔는지 보상을 계산한다.</li>
+              <li><strong>PPO가 다음 정책을 업데이트한다.</strong> 한 반복에서 4,096개 환경이 각각 24스텝씩 경험을 모은다. 몸 위치와 회전, 속도 추종을 보상하고 과도한 토크와 의도하지 않은 접촉에는 비용을 준다.</li>
+            </ol>
+          </div>
+          <div class="checkpoint">
+            <h3>체크포인트 500회와 1,000회</h3>
+            <table class="motion-check">
+              <thead><tr><th scope="col">Studio 기록</th><th scope="col">500회</th><th scope="col">1,000회</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">평균 보상</th><td>5.20</td><td>6.55</td></tr>
+                <tr><th scope="row">평균 에피소드 길이</th><td>117.56</td><td>119</td></tr>
+                <tr><th scope="row">시간 제한 종료 비율</th><td>97%</td><td>99%</td></tr>
+              </tbody>
+            </table>
+            <p class="source-note">두 파일은 재생 패키지와 해시를 대조해 보존했다. 표는 학습 중 Studio가 집계한 수치다. 킥의 타이밍과 지지 발 미끄러짐은 같은 조건의 물리 재생에서 따로 측정한다.</p>
           </div>
         </div>
+        <div class="record-links">
+          <a class="quiet" href="assets/studio-training-snapshot.json">학습 설정과 기록 수치</a>
+          <a class="quiet" href="#studio-attempts">8초에서 2.4초로 바꾼 과정</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio-attempts" class="section studio-attempts" aria-labelledby="attempts-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">INPUT / RECOVERY</p><h2 id="attempts-title">왜 킥 2.4초부터 학습했나</h2></div>
+        <p>8초 전체 안무는 로컬에서 계속 검증했다. Studio의 첫 학습에는 모션 생성에 성공한 짧은 킥만 사용했다.</p>
+      </div>
+      <div class="attempt-layout">
+        <dl class="attempt-list">
+          <div><dt>첫 8초 영상</dt><dd><code>SELF_COLLISION_FAILED</code> · K1 리타게팅 뒤 자기 충돌 검사에서 중단됐다.</dd></div>
+          <div><dt>충돌을 보정한 로컬 8초</dt><dd>팔 경로를 조정해 0.5mm를 넘는 자기 관통 프레임을 70개에서 0개로 줄였다. Studio ZIP 가져오기는 HTTP 403을 반환했다.</dd></div>
+          <div><dt>대체 8초 영상</dt><dd><code>SELF_COLLISION_TIMEOUT</code> · 킥은 남기고 큰 손–머리 겹침 후보 이후를 뺐지만 자기 충돌 검사에서 시간 초과가 났다.</dd></div>
+          <div><dt>2.4초 킥 영상</dt><dd>첨부 영상 23.47–25.87초에서 후보 1개가 생성됐다. 이 참조로 K1 Rev.1의 첫 Studio 학습을 시작했다.</dd></div>
+        </dl>
+        <figure class="attempt-frame">
+          <a href="assets/studio-failure-history.webp"><img src="assets/studio-failure-history.webp" alt="CYCLO의 8초 영상 생성 실패 두 건과 성공한 2.4초 킥 후보 화면" loading="lazy" width="1512" height="780"></a>
+          <figcaption>Studio 생성 이력 · 이미지 확대</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -175,7 +241,6 @@
         <li><strong>대형이 바뀌면서 사람끼리 겹침</strong><span>오른쪽 한 사람을 고정 박스로 추적했다. Studio 입력은 전신이 가장 선명한 후반 8초를 사용했다.</span></li>
         <li><strong>발바닥과 관절 한계 검사</strong><span data-metric="qc-summary"></span></li>
         <li><strong>왼쪽 무릎 속도 초과</strong><span>재생 4.12초에서 12.27rad/s를 기록했다. 인접한 두 샘플을 각각 약 1° 보정해 최고 11.43rad/s로 낮추고, 두 비교 버전에 똑같이 적용했다.</span></li>
-        <li><strong>Studio 8초 입력이 자기 충돌에서 중단</strong><span>8초 입력의 생성 오류를 기록했다. 킥에 해당하는 2.4초에서 클라우드 모션 생성이 성공했다. 로컬에서는 두 팔의 경로를 보정하고 전체 8초 참조를 공식 로더로 다시 검증했다.</span></li>
         <li><strong>OH! GYM! 선행 사례</strong><span>연세대 RoboIN의 관절 속도·바닥 검사와 로보티즈 REDRED 워크플로를 대조했다. 서울대 SHAPE는 1기에서 K-pop을 시연했고, 로보티즈의 2기 쇼케이스에는 아일릿 〈체포하겠어〉가 있다. Cherish 실험에서는 같은 안무의 두 참조가 스텝 충실도와 균형에 주는 효과를 비교한다.</span></li>
       </ul>
       <a class="button outline" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md">실험 기록 열기</a>
