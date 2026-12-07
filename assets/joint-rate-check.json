@@ -1,0 +1,9 @@
+{
+  "reference": "rate_contact_w64.npz",
+  "audit": {
+    "exceeds_limit": [],
+    "left_knee_peak_rad_s": 11.434274911880493,
+    "largest_joint_rate_rad_s": 20.046234907931648,
+    "frames_at_plus_minus_pi": 0
+  }
+}

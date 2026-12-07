@@ -1,0 +1,44 @@
+{
+  "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
+  "algorithm": "BeyondMimic PPO",
+  "model": "official Cyclo MJLab K1 Rev.1 task asset, compiled without starting an environment",
+  "physics_hz": 200,
+  "policy_hz": 50,
+  "default_parallel_envs": 4096,
+  "default_max_iterations": 30000,
+  "default_steps_per_env": 24,
+  "default_checkpoint_interval": 500,
+  "default_seed": 42,
+  "joint_count": 23,
+  "model_link_count": 25,
+  "tracked_links": [
+    "pelvis",
+    "left_hip_roll_link",
+    "left_knee_link",
+    "left_ankle_roll_link",
+    "right_hip_roll_link",
+    "right_knee_link",
+    "right_ankle_roll_link",
+    "torso_link",
+    "left_shoulder_roll_link",
+    "left_elbow_link",
+    "left_wrist_roll_rubber_hand",
+    "right_shoulder_roll_link",
+    "right_elbow_link",
+    "right_wrist_roll_rubber_hand"
+  ],
+  "references": {
+    "floor_only": {
+      "sha256": "5f54ed074008f98ddcf74e160d445112d1c9d06e2629280c4c8aaf45059ccea3",
+      "frames": 399,
+      "fps": 50.0
+    },
+    "contact_corrected": {
+      "sha256": "d22c14d4997e3e08f2eae2adf384d2cf4e7d3eaadf22497842aeb9422028f9a1",
+      "frames": 399,
+      "fps": 50.0
+    }
+  },
+  "matched_joint_positions_velocities_and_link_heights": true,
+  "training_started": false
+}

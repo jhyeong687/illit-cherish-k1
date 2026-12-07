@@ -1,5 +1,5 @@
 {
-  "reference": "short_floor.npz",
+  "reference": "rate_contact_w64.npz",
   "kinematics": {
     "frames": 399,
     "motion_hz": 50.0,
@@ -20,21 +20,21 @@
       "kp_multiplier": 0.6,
       "first_pelvis_below_0p45m_s": 1.2,
       "min_pelvis_height_m": 0.0588,
-      "mean_joint_error_deg": 7.523,
+      "mean_joint_error_deg": 7.525,
       "peak_unclipped_pd_torque_nm": 46.59
     },
     {
       "kp_multiplier": 1.0,
       "first_pelvis_below_0p45m_s": 1.1,
       "min_pelvis_height_m": 0.0602,
-      "mean_joint_error_deg": 5.961,
+      "mean_joint_error_deg": 5.96,
       "peak_unclipped_pd_torque_nm": 63.591
     },
     {
       "kp_multiplier": 1.4,
       "first_pelvis_below_0p45m_s": 1.02,
       "min_pelvis_height_m": 0.0594,
-      "mean_joint_error_deg": 5.069,
+      "mean_joint_error_deg": 5.071,
       "peak_unclipped_pd_torque_nm": 65.324
     }
   ]

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="evidence.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=contact"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -62,10 +62,10 @@
               </div>
             </figure>
             <figure class="player-view">
-              <figcaption><span>K1 시뮬레이션</span><span class="mono">MUJOCO</span></figcaption>
+              <figcaption><span id="robot-caption">K1 · 지지 발 보정</span><span class="mono">MUJOCO</span></figcaption>
               <div class="video-slot">
                 <video id="reference-video" playsinline muted preload="metadata" poster="assets/k1-poster.webp" aria-label="K1의 MuJoCo 안무 참조">
-                  <source src="assets/k1-reference.mp4" type="video/mp4">
+                  <source src="assets/k1-reference.mp4?v=contact" type="video/mp4">
                 </video>
               </div>
             </figure>
@@ -75,6 +75,11 @@
             <input type="range" id="seek-pair" min="0" max="8" value="0" step="0.01" disabled aria-label="두 영상의 재생 위치">
             <output class="mono" id="pair-clock">0.00 / 8.00초</output>
             <label class="overlay-toggle"><input type="checkbox" id="show-pose"> ViTPose 관절점</label>
+          </div>
+          <div class="reference-controls" role="group" aria-label="오른쪽 로봇 비교 영상">
+            <button type="button" aria-pressed="true" data-robot-src="assets/k1-reference.mp4?v=contact" data-caption="K1 · 지지 발 보정">지지 발 보정</button>
+            <button type="button" aria-pressed="false" data-robot-src="assets/k1-reference-before.mp4" data-caption="K1 · 바닥 높이만 정렬">바닥 높이만 정렬</button>
+            <button type="button" id="jump-kick" disabled>6.32초 킥 보기 ↗</button>
           </div>
           <p id="player-error" role="status" hidden>영상이 로드되지 않았다. 페이지를 새로고침한 뒤 다시 시도해 주세요.</p>
         </div>
@@ -86,6 +91,29 @@
           </dl>
           <div class="replay-caption"><strong>MuJoCo 기구학 재생</strong><p>변환한 참조 자세를 실제 로봇 모델에 적용한 화면이다. 정책의 물리 추종 성능은 학습 후 따로 평가한다.</p></div>
           <a class="quiet" href="assets/loader-check.json">공식 로더 검증 기록</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">K1 MOTION CHECK</p><h2 id="contact-title">킥을 받치는 오른발</h2></div>
+        <p>발을 차는 0.20초 동안 지지 발이 바닥 위를 밀려갔다. 원본 발목 움직임과 로봇 발바닥 높이로 지지 후보를 찾고 그 구간을 기준으로 수평 경로를 보정했다.</p>
+      </div>
+      <div class="training-layout">
+        <table class="motion-check">
+          <thead><tr><th scope="col">발의 수평 이동</th><th scope="col">높이 정렬</th><th scope="col">지지 보정</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">오른발 · 재생 6.32–6.52초</th><td>16.50cm</td><td>2.20cm</td></tr>
+            <tr><th scope="row">지지 후보 구간 중앙값</th><td>4.08cm</td><td>0.87cm</td></tr>
+            <tr><th scope="row">단순 PD · 골반 45cm 미만</th><td>1.10초</td><td>1.10초</td></tr>
+          </tbody>
+        </table>
+        <div class="prep">
+          <h3>어떻게 보정했나</h3>
+          <p>영상에서 신뢰도 0.5 이상이고 0.20초 동안 10px 이내로 움직이는 발목을 찾았다. K1 발바닥이 1.5cm 이내이고 조건이 8프레임 이상 이어지면 지지 후보로 삼았다. 골반의 수평 경로를 매끈하게 조정했고, 두 버전의 23관절 각도와 발을 드는 높이는 같다.</p>
+          <p>표의 발 이동은 참조 자세로 계산했다. 지지 후보에는 겹치는 창이 있고, 실제 접촉력과 학습 후 균형은 별도 실험이 필요하다.</p>
+          <a class="quiet" href="assets/contact-refinement.json">지지 발 보정 측정 기록</a>
         </div>
       </div>
     </section>
@@ -127,8 +155,12 @@
         </dl>
         <div class="prep">
           <h3>첫 학습 설정</h3>
-          <p>Sapiens K1 프로젝트에서 영상으로 모션을 생성하고 미리보기한다. 발이 바닥을 벗어나는 순간과 팔 포즈를 확인한 뒤, Mimic 기본 보상 가중치로 첫 추종기를 학습하는 계획이다.</p>
-          <a class="quiet" href="https://docs.robotis.com/docs/software/cyclo/studio/simulation/">ROBOTIS Studio 공식 안내</a>
+          <p>Studio에서는 8초 MP4로 새 참조를 만든다. 미리보기에서 킥과 지지 발을 확인한 뒤 Mimic 기본 보상을 쓰는 계획이다. 같은 참조 파일로 보정 효과를 비교하는 실험은 Cyclo MJLab의 K1 Rev.1 BeyondMimic 설정을 사용한다.</p>
+          <div class="record-links">
+            <a class="quiet" href="assets/source-video.mp4">Studio 입력 영상</a>
+            <a class="quiet" href="assets/training-preflight.json">로컬 학습 사전 검증</a>
+            <a class="quiet" href="https://docs.robotis.com/docs/software/cyclo/studio/simulation/">Studio 공식 안내</a>
+          </div>
         </div>
       </div>
     </section>
@@ -142,6 +174,8 @@
         <li><strong>영상 파일 요청에서 403</strong><span>사용자가 제공한 화면 녹화로 추출 경로를 바꿨다. 회전 정보를 반영해 가로 영상으로 정규화했다.</span></li>
         <li><strong>대형이 바뀌면서 사람끼리 겹침</strong><span>오른쪽 한 사람을 고정 박스로 추적했다. Studio 입력은 전신이 가장 선명한 후반 8초를 사용했다.</span></li>
         <li><strong>발바닥과 관절 한계 검사</strong><span data-metric="qc-summary"></span></li>
+        <li><strong>왼쪽 무릎 속도 초과</strong><span>재생 4.12초에서 12.27rad/s를 기록했다. 인접한 두 샘플을 각각 약 1° 보정해 최고 11.43rad/s로 낮추고, 두 비교 버전에 똑같이 적용했다.</span></li>
+        <li><strong>OH! GYM! 선행 사례</strong><span>연세대 RoboIN의 관절 속도·바닥 검사와 로보티즈 REDRED 워크플로를 대조했다. 서울대 SHAPE는 1기에서 이미 K-pop을 시연했다. 여기서는 같은 안무의 두 참조가 스텝 충실도와 균형에 주는 효과를 시험할 예정이다.</span></li>
       </ul>
       <a class="button outline" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md">실험 기록 열기</a>
     </section>

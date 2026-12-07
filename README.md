@@ -5,9 +5,11 @@ ILLIT 〈Cherish (My Love)〉의 영상 모션캡처와 ROBOTIS AI Sapiens K1 Re
 - [프로젝트 페이지](https://jhyeong687.github.io/illit-cherish-k1/)
 - [모델, 추출 조건, 실패 및 해결 기록](experiment.md)
 - [공식 Cyclo MJLab 로더 검사](assets/loader-check.json)
+- [지지 발 보정 측정](assets/contact-refinement.json)
+- [공식 K1 Rev.1 학습 설정 사전 검증](assets/training-preflight.json)
 
-왼쪽 안무 영상과 오른쪽 MuJoCo 참조 재생은 공통 타임라인을 사용한다. 관절점은 같은 원본 프레임에서 실제 ViTPose가 반환한 좌표와 신뢰도다. 현재 단계는 참조 모션 준비와 로컬 재생이다. CYCLO Studio의 모션 생성 및 GPU 학습은 준비 단계에 있다.
+왼쪽 안무 영상과 오른쪽 MuJoCo 참조 재생은 공통 타임라인을 사용한다. 오른쪽에서 바닥 높이만 정렬한 참조와 지지 발을 보정한 참조를 바꿔 볼 수 있다. 관절점은 같은 원본 프레임에서 실제 ViTPose가 반환한 좌표와 신뢰도다. 로컬 참조 두 개와 Studio 영상 입력을 검증했다. CYCLO Studio의 모션 생성과 GPU 학습은 실행 전이다.
 
-프로젝트는 정적 HTML/CSS/JavaScript를 사용한다. 로컬에서는 저장소 루트에서 `python3 -m http.server 8769`로 열 수 있다.
+프로젝트는 정적 HTML/CSS/JavaScript를 사용한다. 영상 전환과 탐색까지 로컬로 확인할 때는 GitHub Pages와 같이 HTTP 바이트 범위 요청을 지원하는 정적 서버를 사용한다.
 
 안무와 원본 영상 · [ILLIT 공식 고정캠](https://www.youtube.com/watch?v=bD9aJN48kuE). ILLIT 마크 · [ILLIT JAPAN OFFICIAL SITE](https://illit-official.jp/). 시각적 레퍼런스 · [For GLLIT 팬 페이지](https://ngmanh2509.github.io/For-gllit/).

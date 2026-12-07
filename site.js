@@ -40,18 +40,34 @@ function mountPlayer(config) {
   const overlay = byId("show-pose");
   const error = byId("player-error");
   const canvas = byId("pose-overlay");
+  const kick = byId("jump-kick");
+  const caption = byId("robot-caption");
+  const variants = Array.from(document.querySelectorAll("[data-robot-src]"));
   const ctx = canvas.getContext("2d");
   let deadline = 0;
   let animation = 0;
   let starting = false;
   let lastOverlayFrame = -1;
+  let pendingVariant = null;
 
   function updateMetadata() {
     if (!Number.isFinite(source.duration) || !Number.isFinite(robot.duration)) return;
+    if (pendingVariant && robot.readyState < 2) return;
     deadline = Math.min(source.duration, robot.duration);
     seek.max = String(deadline);
     play.disabled = false;
     seek.disabled = false;
+    kick.disabled = false;
+    if (pendingVariant) {
+      const { time, button } = pendingVariant;
+      pendingVariant = null;
+      variants.forEach(item => {
+        item.disabled = false;
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      caption.textContent = button.dataset.caption;
+      jump(time);
+    }
     paint();
   }
 
@@ -139,6 +155,21 @@ function mountPlayer(config) {
     }
   });
   seek.addEventListener("input", () => jump(Number(seek.value)));
+  kick.addEventListener("click", () => jump(6.32));
+  for (const button of variants) {
+    button.addEventListener("click", () => {
+      const url = new URL(button.dataset.robotSrc, document.baseURI).href;
+      if (starting || pendingVariant || robot.currentSrc === url) return;
+      pendingVariant = { time: source.currentTime, button };
+      pausePair();
+      play.disabled = seek.disabled = kick.disabled = true;
+      variants.forEach(item => { item.disabled = true; });
+      error.hidden = true;
+      robot.removeAttribute("poster");
+      robot.preload = "auto";
+      robot.src = url;
+    });
+  }
   overlay.addEventListener("change", () => {
     canvas.hidden = !overlay.checked;
     lastOverlayFrame = -1;
@@ -146,9 +177,16 @@ function mountPlayer(config) {
   });
   source.addEventListener("seeked", paint);
   source.addEventListener("ended", pausePair);
+  robot.addEventListener("loadeddata", updateMetadata);
   for (const video of [source, robot]) {
     video.addEventListener("loadedmetadata", updateMetadata);
-    video.addEventListener("error", () => { error.hidden = false; });
+    video.addEventListener("error", () => {
+      if (video === robot && pendingVariant) {
+        pendingVariant = null;
+        variants.forEach(item => { item.disabled = false; });
+      }
+      error.hidden = false;
+    });
   }
   updateMetadata();
 }
