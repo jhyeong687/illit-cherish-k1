@@ -1,0 +1,14 @@
+{
+  "official_loader": "ROBOTIS Cyclo MJLab BeyondMimic ReferenceTrajectory",
+  "frames": 399,
+  "fps": 50.0,
+  "joint_count": 23,
+  "body_count_in_model": 25,
+  "tracked_bodies": [
+    "pelvis",
+    "left_ankle_roll_link",
+    "right_ankle_roll_link"
+  ],
+  "unique_joint_frames": 399,
+  "max_joint_range_rad": 3.059990406036377
+}

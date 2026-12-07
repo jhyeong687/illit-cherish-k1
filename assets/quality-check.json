@@ -1,0 +1,41 @@
+{
+  "reference": "short_floor.npz",
+  "kinematics": {
+    "frames": 399,
+    "motion_hz": 50.0,
+    "seconds": 7.96,
+    "fraction_frames_joint_limit_beyond_0p01rad": 0.0,
+    "min_sole_height_m": 0.00041,
+    "fraction_frames_floor_penetration_gt_2cm": 0.0,
+    "fraction_frames_both_feet_gt_4cm": 0.0,
+    "max_continuous_time_both_feet_gt_4cm_s": 0.0,
+    "joint_speed_rad_s_q99": 8.299,
+    "pelvis_height_m_range": [
+      0.749,
+      0.8445
+    ]
+  },
+  "pd": [
+    {
+      "kp_multiplier": 0.6,
+      "first_pelvis_below_0p45m_s": 1.2,
+      "min_pelvis_height_m": 0.0588,
+      "mean_joint_error_deg": 7.523,
+      "peak_unclipped_pd_torque_nm": 46.59
+    },
+    {
+      "kp_multiplier": 1.0,
+      "first_pelvis_below_0p45m_s": 1.1,
+      "min_pelvis_height_m": 0.0602,
+      "mean_joint_error_deg": 5.961,
+      "peak_unclipped_pd_torque_nm": 63.591
+    },
+    {
+      "kp_multiplier": 1.4,
+      "first_pelvis_below_0p45m_s": 1.02,
+      "min_pelvis_height_m": 0.0594,
+      "mean_joint_error_deg": 5.069,
+      "peak_unclipped_pd_torque_nm": 65.324
+    }
+  ]
+}

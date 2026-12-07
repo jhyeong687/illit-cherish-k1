@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ILLIT Cherish (My Love)의 실제 안무 영상에서 ViTPose와 GEM-X로 모션을 추출하고 ROBOTIS K1에 옮긴 시뮬레이션 프로젝트.">
+  <meta name="theme-color" content="#9e8da6">
+  <title>CHERISH / K1 — 이진형</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="evidence.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <a class="wordmark" href="#main" aria-label="프로젝트 처음으로">CHERISH <span>/</span> K1</a>
+    <nav aria-label="프로젝트 메뉴">
+      <a href="#capture">모션 추출</a>
+      <a href="#replay">K1 재생</a>
+      <a class="artist-mark" href="https://beliftlab.com/artist/profile/ILLIT" aria-label="ILLIT 공식 프로필"><span aria-hidden="true"></span></a>
+      <a href="#training">학습 준비</a>
+      <a href="#log">실험 기록</a>
+    </nav>
+    <a class="source-nav" href="https://github.com/jhyeong687/illit-cherish-k1">GitHub</a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="mono eyebrow">ILLIT × K1 REV.1</p>
+        <h1 id="title">CHERISH<span>(MY LOVE)</span></h1>
+        <p class="hero-body">아일릿의 후렴 안무를 영상에서 읽어<br class="desktop"> 로보티즈 K1의 23개 관절에 옮겼다.</p>
+        <div class="hero-actions">
+          <a class="button solid" href="#replay">K1 영상 보기</a>
+          <a class="quiet" href="#capture">실제 관절점 보기</a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/hero.webp" alt="아일릿 고정 카메라 안무 영상의 후렴 장면. 다섯 멤버가 팔을 앞으로 모으는 동작.">
+        <figcaption><span>원본 영상 프레임</span><span class="mono">BELIFT LAB · FIX VER.</span></figcaption>
+      </figure>
+      <p class="hero-footer mono"><span>LEE JIN HYEONG</span><span>MUJOCO SIMULATION</span><span>2026.12.07</span></p>
+    </section>
+
+    <section id="replay" class="section replay" aria-labelledby="replay-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">POSE → ROBOT</p><h2 id="replay-title">K1에서 안무 재생</h2></div>
+        <p>ViTPose의 2D 관절점을 GEM-X로 3D 복원했다. SOMA Retargeter가 사람의 동작을 K1 Rev.1 관절로 변환했다.</p>
+      </div>
+      <div class="replay-layout">
+        <div class="dual-player">
+          <div class="player-grid">
+            <figure class="player-view">
+              <figcaption><span>실제 안무</span><span class="mono">SOURCE</span></figcaption>
+              <div class="video-slot source-slot" id="source-slot">
+                <video id="source-video" playsinline muted preload="metadata" poster="assets/source-poster.webp" aria-label="실제 안무 영상">
+                  <source src="assets/source-video.mp4" type="video/mp4">
+                </video>
+                <canvas id="pose-overlay" width="384" height="502" aria-hidden="true" hidden></canvas>
+              </div>
+            </figure>
+            <figure class="player-view">
+              <figcaption><span>K1 시뮬레이션</span><span class="mono">MUJOCO</span></figcaption>
+              <div class="video-slot">
+                <video id="reference-video" playsinline muted preload="metadata" poster="assets/k1-poster.webp" aria-label="K1의 MuJoCo 안무 참조">
+                  <source src="assets/k1-reference.mp4" type="video/mp4">
+                </video>
+              </div>
+            </figure>
+          </div>
+          <div class="player-controls" aria-label="동시 재생 컨트롤">
+            <button type="button" id="play-pair" disabled>재생</button>
+            <input type="range" id="seek-pair" min="0" max="8" value="0" step="0.01" disabled aria-label="두 영상의 재생 위치">
+            <output class="mono" id="pair-clock">0.00 / 8.00초</output>
+            <label class="overlay-toggle"><input type="checkbox" id="show-pose"> ViTPose 관절점</label>
+          </div>
+          <p id="player-error" role="status" hidden>영상이 로드되지 않았다. 페이지를 새로고침한 뒤 다시 시도해 주세요.</p>
+        </div>
+        <div class="replay-aside">
+          <dl class="stats">
+            <div><dt>참조 프레임</dt><dd data-metric="frames"></dd></div>
+            <div><dt>제어 참조 주기</dt><dd>50 Hz</dd></div>
+            <div><dt>K1 관절 수</dt><dd>23</dd></div>
+          </dl>
+          <div class="replay-caption"><strong>MuJoCo 기구학 재생</strong><p>변환한 참조 자세를 실제 로봇 모델에 적용한 화면이다. 정책의 물리 추종 성능은 학습 후 따로 평가한다.</p></div>
+          <a class="quiet" href="assets/loader-check.json">공식 로더 검증 기록</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="capture" class="section capture" aria-labelledby="capture-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">VIDEO → POSE</p><h2 id="capture-title">같은 프레임, 실제 관절점</h2></div>
+        <p>오른쪽 회색 바지 멤버를 추적했다. 시점을 바꿔 영상과 ViTPose 출력이 같은 사람의 팔과 발을 따라가는지 확인할 수 있다.</p>
+      </div>
+      <div class="evidence-toolbar">
+        <p id="frame-status" class="mono" aria-live="polite"></p>
+        <div id="frame-select" class="frames" role="group" aria-label="비교할 첨부 영상 시점"></div>
+      </div>
+      <div class="comparison">
+        <figure>
+          <img id="source-frame" src="assets/source-1.webp" alt="실제 안무 영상에서 추적 대상 한 명을 자른 프레임">
+          <figcaption><span>안무 원본</span><span class="mono">FIX VER.</span></figcaption>
+        </figure>
+        <figure>
+          <img id="pose-frame" src="assets/pose-1.webp" alt="같은 안무 프레임 위에 실제 ViTPose 관절과 연결선을 표시한 결과">
+          <figcaption><span>ViTPose 관측 결과</span><span class="mono">SOMA 77</span></figcaption>
+        </figure>
+      </div>
+      <p class="source-note">같은 프레임 위에 신뢰도 0.30 이상인 주요 관절과 몸통·팔다리 연결선을 표시했다. 기준 시각은 로컬 입력에 사용한 영상 파일을 따른다.</p>
+    </section>
+
+    <section id="training" class="section training" aria-labelledby="training-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">학습 준비 상태</h2></div>
+        <p>맥에서 모션 입력까지 준비했다. CYCLO Studio의 영상 처리와 클라우드 GPU 학습은 실행 전이다.</p>
+      </div>
+      <div class="training-layout">
+        <dl class="spec">
+          <div><dt>추출 모델</dt><dd>ViTPose SOMA 77 · GEM-X</dd></div>
+          <div><dt>로봇 모델</dt><dd>ROBOTIS AI Sapiens K1 Rev.1</dd></div>
+          <div><dt>로컬 참조</dt><dd>MuJoCo · 50Hz NPZ 및 CSV</dd></div>
+          <div><dt>Studio 입력</dt><dd>8초 고정캠 크롭 · 30fps · 무음</dd></div>
+          <div><dt>학습 상태</dt><dd class="state">미실행</dd></div>
+        </dl>
+        <div class="prep">
+          <h3>첫 학습 설정</h3>
+          <p>Sapiens K1 프로젝트에서 영상으로 모션을 생성하고 미리보기한다. 발이 바닥을 벗어나는 순간과 팔 포즈를 확인한 뒤, Mimic 기본 보상 가중치로 첫 추종기를 학습하는 계획이다.</p>
+          <a class="quiet" href="https://docs.robotis.com/docs/software/cyclo/studio/simulation/">ROBOTIS Studio 공식 안내</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="log" class="section log" aria-labelledby="log-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">EXPERIMENT RECORD</p><h2 id="log-title">무엇이 막혔고, 어떻게 고쳤나</h2></div>
+        <p>사용한 구간, 모델 리비전, 보정 전후 지표와 재현 절차를 기록했다.</p>
+      </div>
+      <ul class="decisions">
+        <li><strong>영상 파일 요청에서 403</strong><span>사용자가 제공한 화면 녹화로 추출 경로를 바꿨다. 회전 정보를 반영해 가로 영상으로 정규화했다.</span></li>
+        <li><strong>대형이 바뀌면서 사람끼리 겹침</strong><span>오른쪽 한 사람을 고정 박스로 추적했다. Studio 입력은 전신이 가장 선명한 후반 8초를 사용했다.</span></li>
+        <li><strong>발바닥과 관절 한계 검사</strong><span data-metric="qc-summary"></span></li>
+      </ul>
+      <a class="button outline" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md">실험 기록 열기</a>
+    </section>
+  </main>
+  <footer class="bottom">
+    <div><p class="wordmark">CHERISH <span>/</span> K1</p><p>이진형 · 독립 시뮬레이션 프로젝트</p></div>
+    <div><p>안무, 원본 영상과 ILLIT 마크 · BELIFT LAB / HYBE.</p><p>시각 레퍼런스 · GLLIT 팬 프로젝트.</p><div class="footer-links"><a href="https://www.youtube.com/watch?v=bD9aJN48kuE">공식 안무 영상</a><a href="https://illit-official.jp/">마크 출처</a><a href="https://ngmanh2509.github.io/For-gllit/">디자인 레퍼런스</a></div></div>
+  </footer>
+</body>
+</html>
