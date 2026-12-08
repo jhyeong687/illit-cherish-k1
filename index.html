@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ILLIT Cherish의 15초 후렴 안무를 ROBOTIS K1으로 옮긴 시뮬레이션 프로젝트. 원본과 참조 재생, 모션캡처, 지지 발 실험 및 Isaac Lab 학습 준비를 기록한다.">
+  <meta name="description" content="ILLIT Cherish의 15초 후렴을 ROBOTIS K1에 옮기고 Isaac Lab에서 2,048개 환경으로 학습한 과정을 기록한다.">
   <meta name="theme-color" content="#9e8da6">
   <title>CHERISH / K1 — 이진형</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=chorus">
+  <link rel="stylesheet" href="style.css?v=ppo-views">
   <script defer src="evidence.js"></script>
   <script defer src="site.js?v=chorus"></script>
 </head>
@@ -108,12 +108,38 @@
         <div><p class="mono eyebrow">ISAAC SIM / PHYSX</p><h2 id="isaac-training-title">15초 안무 학습</h2></div>
         <p>같은 K1 정책 구조로 두 참조를 비교한다. A는 바닥 높이만 정렬했고, B는 지지 발 경로도 보정했다.</p>
       </div>
-      <figure class="ppo-preview">
-        <video controls playsinline preload="none" poster="assets/ppo-a-early.webp" aria-label="Isaac Sim PPO 학습에 참여한 K1 아홉 대의 실제 상태를 재생한 영상">
-          <source src="assets/ppo-a-early.mp4" type="video/mp4">
-        </video>
-        <figcaption>조건 A의 초기 학습 · 2,048개 PhysX 환경에서 선택한 9대의 실제 상태를 K1 3D 모델로 재생했다.</figcaption>
-      </figure>
+      <div class="ppo-media">
+        <figure class="ppo-preview ppo-wide">
+          <video controls playsinline preload="none" poster="assets/ppo-a-wide.webp" aria-label="실제 Isaac Sim 학습 자세를 사용한 2,048대 전체의 사선 3D 영상">
+            <source src="assets/ppo-a-wide.mp4" type="video/mp4">
+          </video>
+          <figcaption>2,048대 전체 · 조건 A의 초기 학습을 낮은 사선에서 본 15초 기록</figcaption>
+        </figure>
+        <div class="ppo-pair">
+          <figure class="ppo-preview">
+            <video controls playsinline preload="none" poster="assets/ppo-a-close.webp" aria-label="병렬 학습 중인 앞줄 로봇의 3D 근접 영상">
+              <source src="assets/ppo-a-close.mp4" type="video/mp4">
+            </video>
+            <figcaption>앞줄 근접 · 전체 영상과 같은 시각의 실제 몸체 좌표를 단순화한 외형으로 재생</figcaption>
+          </figure>
+          <figure class="ppo-preview">
+            <video controls playsinline preload="none" poster="assets/ppo-a-early.webp" aria-label="Isaac Sim PPO 학습에 참여한 아홉 대의 관절 자세를 K1 모델로 재생한 영상">
+              <source src="assets/ppo-a-early.mp4" type="video/mp4">
+            </video>
+            <figcaption>K1 모델 9대 · 학습 시작 시 저장한 관절 각도와 몸통 자세를 MuJoCo에서 재생</figcaption>
+          </figure>
+        </div>
+        <details class="ppo-archive">
+          <summary>전체 관절 영상과 원본 캡처</summary>
+          <figure class="ppo-preview">
+            <video controls playsinline preload="none" poster="assets/ppo-a-joints.webp" aria-label="2,048개 학습 환경의 몸체 좌표 영상">
+              <source src="assets/ppo-a-joints.mp4" type="video/mp4">
+            </video>
+            <figcaption>2,048대의 몸체 좌표 · 25fps로 기록한 초기 학습 구간</figcaption>
+          </figure>
+          <p><a href="assets/ppo-monitor-step-012265.png" target="_blank" rel="noopener">12,265스텝</a> · <a href="assets/ppo-monitor-step-015361.png" target="_blank" rel="noopener">15,361스텝</a> · <a href="assets/ppo-monitor-step-022417.png" target="_blank" rel="noopener">22,417스텝</a></p>
+        </details>
+      </div>
       <p class="ppo-note">학습 설정은 조건당 2,048개 병렬 환경, PPO 업데이트 5,000회다. 학습 완료 후 같은 기준으로 15초 완주율, 킥 시점의 지지 발 이동량, 관절 오차를 계산한다.</p>
     </section>
 
