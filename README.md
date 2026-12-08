@@ -3,6 +3,7 @@
 ILLIT 〈Cherish (My Love)〉의 영상 모션캡처와 ROBOTIS AI Sapiens K1 Rev.1 리타게팅을 기록한 독립 시뮬레이션 프로젝트.
 
 - [프로젝트 페이지](https://jhyeong687.github.io/illit-cherish-k1/)
+- [공식 고정캠 39.5초에서 시작하는 15초 후렴 비교](https://jhyeong687.github.io/illit-cherish-k1/#chorus)
 - [실험 안내와 모션캡처·강화학습 원리](https://jhyeong687.github.io/illit-cherish-k1/#overview)
 - [선행 사례, 프로젝트의 기여와 다음 검증](https://jhyeong687.github.io/illit-cherish-k1/#research)
 - [모델, 추출 조건, 실패 및 해결 기록](experiment.md)

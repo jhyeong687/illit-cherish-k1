@@ -3,6 +3,40 @@
 const evidence = window.CHERISH_EVIDENCE;
 const byId = id => document.getElementById(id);
 
+function mountChorusComparison() {
+  const video = byId("chorus-video");
+  const caption = byId("chorus-variant");
+  const error = byId("chorus-error");
+  const buttons = Array.from(document.querySelectorAll("[data-chorus-src]"));
+  let pending = null;
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (pending || button.getAttribute("aria-pressed") === "true") return;
+      pending = { button, time: video.currentTime };
+      video.pause();
+      video.removeAttribute("poster");
+      error.hidden = true;
+      video.preload = "auto";
+      video.src = button.dataset.chorusSrc;
+    });
+  }
+  video.addEventListener("loadedmetadata", () => {
+    if (!pending) return;
+    const { button, time } = pending;
+    pending = null;
+    video.currentTime = Math.min(time, video.duration);
+    caption.textContent = `오른쪽 · K1 ${button.textContent}`;
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  });
+  video.addEventListener("error", () => {
+    pending = null;
+    buttons.forEach(item => item.setAttribute("aria-pressed", "false"));
+    caption.textContent = "오른쪽 · K1 참조";
+    error.hidden = false;
+  });
+}
+
 function mountFrameSelector(frames) {
   const list = byId("frame-select");
   const source = byId("source-frame");
@@ -190,6 +224,8 @@ function mountPlayer(config) {
   }
   updateMetadata();
 }
+
+mountChorusComparison();
 
 if (evidence) {
   mountFrameSelector(evidence.frames);

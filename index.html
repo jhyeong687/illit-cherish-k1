@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ILLIT Cherish 안무를 ROBOTIS K1으로 옮긴 시뮬레이션 프로젝트. 영상 모션캡처 원리, 8초 지지 발 보정 실험, 2.4초 CYCLO 강화학습 결과를 설명한다.">
+  <meta name="description" content="ILLIT Cherish의 15초 후렴 안무를 ROBOTIS K1으로 옮긴 시뮬레이션 프로젝트. 원본과 참조 재생, 모션캡처, 지지 발 실험 및 Isaac Lab 학습 준비를 기록한다.">
   <meta name="theme-color" content="#9e8da6">
   <title>CHERISH / K1 — 이진형</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=research">
+  <link rel="stylesheet" href="style.css?v=chorus">
   <script defer src="evidence.js"></script>
-  <script defer src="site.js?v=contact"></script>
+  <script defer src="site.js?v=chorus"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -19,7 +19,7 @@
     <a class="wordmark" href="#main" aria-label="프로젝트 처음으로">CHERISH <span>/</span> K1</a>
     <nav aria-label="프로젝트 메뉴">
       <a href="#overview">실험 안내</a>
-      <a href="#replay">K1 재생</a>
+      <a href="#chorus">15초 후렴</a>
       <a class="artist-mark" href="https://beliftlab.com/artist/profile/ILLIT" aria-label="ILLIT 공식 프로필"><span aria-hidden="true"></span></a>
       <a href="#training">CYCLO 학습</a>
       <a href="#log">실험 기록</a>
@@ -33,7 +33,7 @@
         <h1 id="title">CHERISH<span>(MY LOVE)</span></h1>
         <p class="hero-body">아일릿의 후렴 안무를 영상에서 읽어<br class="desktop"> 로보티즈 K1의 23개 관절에 옮겼다.</p>
         <div class="hero-actions">
-          <a class="button solid" href="#replay">K1 영상 보기</a>
+          <a class="button solid" href="#chorus">후렴 15초 재생</a>
           <a class="quiet" href="#overview">무엇을 했는지 보기</a>
         </div>
       </div>
@@ -44,9 +44,42 @@
       <p class="hero-footer mono"><span>LEE JIN HYEONG</span><span>MUJOCO SIMULATION</span><span>2026.12.07</span></p>
     </section>
 
+    <section id="chorus" class="section chorus" aria-labelledby="chorus-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">ILLIT / K1 REV.1</p><h2 id="chorus-title">후렴부터 15초</h2></div>
+        <p>공식 고정캠 <strong>39.5–54.5초</strong>의 ‘Boy, I’ 회전부터 시작한다. 양쪽의 재생 시각과 전신 구도를 맞췄다. <a href="https://www.youtube.com/watch?v=bD9aJN48kuE&amp;t=39s">공식 안무에서 보기</a></p>
+      </div>
+      <figure class="chorus-preview">
+        <figcaption><span>왼쪽 · 실제 ILLIT 안무</span><span id="chorus-variant">오른쪽 · K1 지지 발 보정</span></figcaption>
+        <video id="chorus-video" controls playsinline preload="metadata" poster="assets/chorus15-poster.webp" aria-label="실제 후렴 안무와 K1 참조 동시 재생">
+          <source src="assets/chorus15-comparison.mp4" type="video/mp4">
+        </video>
+        <div class="reference-controls" role="group" aria-label="15초 K1 참조 선택">
+          <button type="button" aria-pressed="true" data-chorus-src="assets/chorus15-comparison.mp4">지지 발 보정</button>
+          <button type="button" aria-pressed="false" data-chorus-src="assets/chorus15-floor-comparison.mp4">바닥 높이만 정렬</button>
+        </div>
+        <p id="chorus-error" role="status" hidden>비교 영상을 불러오지 못했다. 다른 버튼을 선택하거나 페이지를 새로고침해 다시 시도해 주세요.</p>
+      </figure>
+      <div class="chorus-details">
+        <figure>
+          <a href="assets/chorus15-tracks.webp" aria-label="15초 ViTPose 관절점 프레임 18개 원본 크기로 열기"><img src="assets/chorus15-tracks.webp" alt="0.00초부터 14.97초까지 같은 멤버를 추적한 ViTPose 관절점 18컷" loading="lazy" width="1272" height="885"></a>
+          <figcaption><span>ViTPose 추적 · 18컷</span><a href="assets/chorus15-tracks.webp">원본 크기로 보기 ↗</a></figcaption>
+        </figure>
+        <div>
+          <h3>어떤 데이터를 썼나</h3>
+          <p>보내준 공식 영상 캡처의 회전 자세와 맞춰, 첨부 화면 녹화의 <strong>12.60–27.60초</strong>에서 회색 바지 멤버를 따라갔다. ViTPose 2D 관절점으로 GEM-X의 3D 자세를 복원하고, SOMA Retargeter로 K1 Rev.1에 맞췄다.</p>
+          <h3>15초에서 확인한 결과</h3>
+          <p>두 참조는 각각 <strong>50Hz·749프레임·23관절</strong>이다. 킥 구간의 지지 발 이동량은 <strong>17.32 → 2.34cm</strong>로 줄었다. 단순 관절 PD의 낙상 기준 도달 시점은 두 입력 모두 1.46초였다.</p>
+          <h3>Isaac Lab에서 이어갈 실험</h3>
+          <p>15초 참조를 로보티즈의 <strong>Cyclo Lab + Isaac Sim PhysX</strong>에서 읽도록 준비했다. 두 참조의 보정 전후 효과를 같은 BeyondMimic PPO 조건에서 평가할 계획이다. 위 로봇 화면은 목표 자세의 재생이다.</p>
+          <div class="record-links"><a class="quiet" href="assets/chorus15-result.json">추출·검증 데이터</a><a class="quiet" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md#후렴-15초와-isaac-lab">15초 상세 기록</a></div>
+        </div>
+      </div>
+    </section>
+
     <section id="overview" class="section overview" aria-labelledby="overview-title">
       <div class="section-heading">
-        <div><h2 id="overview-title">이 실험에서 한 일</h2></div>
+        <div><h2 id="overview-title">처음 실험한 8초와 2.4초</h2></div>
         <p>같은 영상에서 두 가지 작업을 했다. 맥에서는 K1이 따라갈 목표 자세를 만들고 보정했다. CYCLO에서는 짧은 킥을 따라갈 제어 모델을 학습했다.</p>
       </div>
       <div class="experiment-paths">
@@ -54,7 +87,7 @@
           <h3>8초 <span>· 맥에서 만든 참조 모션</span></h3>
           <p class="path-flow">원본 영상 → 사람의 2D 관절점 → 3D 자세 → K1 관절과 몸통 경로</p>
           <p>시간별 목표 자세를 <strong>참조 모션</strong>이라고 부른다. 사람이 한 발로 버티는 킥에서 로봇의 지지 발이 움직이는 문제를 찾고, 바닥 높이를 맞춘 참조와 지지 발까지 보정한 참조를 비교했다.</p>
-          <div class="record-links"><a href="#capture">모션캡처 원리</a><a href="#contact">지지 발 보정 결과</a></div>
+          <div class="record-links"><a href="#capture">모션캡처 원리</a><a href="#replay">8초 비교 영상</a><a href="#contact">지지 발 보정 결과</a></div>
         </article>
         <article>
           <h3>2.4초 <span>· CYCLO에서 학습한 정책</span></h3>
@@ -284,12 +317,12 @@
         </div>
         <div>
           <h3>다음 시뮬레이션에서 확인할 것</h3>
-          <p>저장한 2.4초 정책을 독립 재생해 킥 타이밍과 지지 발 움직임을 먼저 측정한다. 8초 실험은 동일한 PPO 설정으로 두 입력을 각각 학습하고, 학습의 초기 난수를 바꿔 같은 비교를 반복할 계획이다.</p>
+          <p>15초 후렴의 두 입력을 Isaac Lab에서 같은 PPO 설정으로 각각 학습하고, 학습의 초기 난수를 바꿔 같은 비교를 반복할 계획이다. 저장한 2.4초 Studio 정책은 짧은 킥의 독립 재생 평가에 쓸 수 있다.</p>
           <dl class="comparison-plan">
-            <div><dt>A</dt><dd>8초 · 바닥 높이 정렬</dd></div>
-            <div><dt>B</dt><dd>8초 · 바닥 높이 정렬 + 지지 발 보정</dd></div>
+            <div><dt>A</dt><dd>15초 · 바닥 높이 정렬</dd></div>
+            <div><dt>B</dt><dd>15초 · 바닥 높이 정렬 + 지지 발 보정</dd></div>
           </dl>
-          <p>같은 초기 상태와 평가 조건에서 <strong>8초 완주율, 킥 타이밍 오차, 지지 발 미끄러짐</strong>을 기록한다. 2.4초 Studio 학습은 두 입력의 비교와 별도의 실행이다.</p>
+          <p>같은 초기 상태와 평가 조건에서 <strong>15초 완주율, 회전과 킥 타이밍 오차, 지지 발 미끄러짐</strong>을 기록한다. 2.4초 Studio 학습은 두 입력의 비교와 별도의 실행이다.</p>
         </div>
       </div>
     </section>

@@ -1,0 +1,429 @@
+{
+  "source": {
+    "official_video": "https://www.youtube.com/watch?v=bD9aJN48kuE",
+    "official_requested_span_seconds": [
+      39.5,
+      54.5
+    ],
+    "provided_recording_span_seconds": [
+      12.6,
+      27.6
+    ],
+    "match_window_seconds": [
+      12.566666666666666,
+      12.633333333333333
+    ],
+    "start_selection_method": "User's official still aligned with the recording by background SIFT feature matches and foreground frame comparison",
+    "duration_seconds": 15.0,
+    "fps": 30,
+    "frames": 450
+  },
+  "pose": {
+    "detector": "ViTPose SOMA 77, CoreML and CPU via ONNX Runtime",
+    "bbox_xyxy": [
+      845,
+      90,
+      1152,
+      550
+    ],
+    "track_review": {
+      "frames": 450,
+      "fps": 30.0,
+      "reported_track_confidence_10_50_90": {
+        "pelvis": [
+          0.7986572265625,
+          0.912841796875,
+          0.95458984375
+        ],
+        "left_wrist": [
+          0.6701171875,
+          0.89013671875,
+          0.9651123046875
+        ],
+        "right_wrist": [
+          0.734765625,
+          0.911376953125,
+          0.963671875
+        ],
+        "left_ankle": [
+          0.71025390625,
+          0.9007568359375,
+          0.9558349609375
+        ],
+        "right_ankle": [
+          0.739990234375,
+          0.9068603515625,
+          0.9626953125
+        ]
+      },
+      "pelvis_image_xy_range": [
+        [
+          905.6015625,
+          310.1171875
+        ],
+        [
+          1067.6796875,
+          365.4609375
+        ]
+      ]
+    },
+    "reconstruction": "ROBOTIS GEM-X, fixed camera",
+    "retargeter": "SOMA Retargeter, Newton/Warp CPU"
+  },
+  "reference": {
+    "robot": "K1 Rev.1",
+    "fps": 50,
+    "frames": 749,
+    "joints": 23,
+    "same_rotations_and_height_for_both_inputs": true,
+    "sha256": {
+      "floor_only.csv": "f504d4307e62cad7429cdb9333e42d6fa95b216b518387e380934824c977b875",
+      "contact_corrected.csv": "66f16663ca6cc1fd225e0cc4c135f367bb1b64851ef589603b80c26b8a91318b"
+    },
+    "height_alignment": {
+      "flight_intervals": [],
+      "kneel_source_start_s": null,
+      "z_offset_m_min_max": [
+        0.690708874724092,
+        0.8342849524658835
+      ],
+      "peak_root_vertical_velocity_m_s": 0.5443818116083854
+    },
+    "common_knee_rate_correction": {
+      "input_csv": "raw.csv",
+      "joint": "left_knee_joint",
+      "limit_rad_s": 11.519,
+      "before_peak_rad_s": 18.004533300000002,
+      "after_peak_rad_s": 11.489351675,
+      "max_change_deg": 7.545328702646465,
+      "affected_windows_stop_exclusive": [
+        [
+          183,
+          201
+        ],
+        [
+          292,
+          311
+        ],
+        [
+          538,
+          555
+        ]
+      ]
+    },
+    "common_arm_clearance_correction": {
+      "method": "MuJoCo geometry check and bounded arm-only least squares",
+      "required_clearance_m_for_optimized_pairs": 0.005,
+      "reported_penetration_threshold_m": 0.0005,
+      "before_penetrating_frames": 159,
+      "after_penetrating_frames": 0,
+      "before_worst_penetration_m": 0.06834269645011783,
+      "largest_arm_correction_deg": 8.735163439312842
+    },
+    "contact_refinement": {
+      "source_fps": 30,
+      "reference_fps": 50.0,
+      "source_window_radius_s": 0.1,
+      "source_span_px": 10,
+      "minimum_keypoint_confidence": 0.5,
+      "near_floor_m": 0.015,
+      "contact_weight": 64.0,
+      "measurement_window_s": 0.2,
+      "max_shift_m": 0.154864732721862,
+      "p99_corrected_root_speed_m_s": 1.2359465157730904,
+      "p99_original_root_speed_m_s": 0.9067294757127532,
+      "intervals": [
+        {
+          "foot": "left",
+          "first_frame": 4,
+          "last_frame": 12
+        },
+        {
+          "foot": "left",
+          "first_frame": 129,
+          "last_frame": 179
+        },
+        {
+          "foot": "left",
+          "first_frame": 268,
+          "last_frame": 275
+        },
+        {
+          "foot": "left",
+          "first_frame": 393,
+          "last_frame": 415
+        },
+        {
+          "foot": "left",
+          "first_frame": 426,
+          "last_frame": 445
+        },
+        {
+          "foot": "left",
+          "first_frame": 495,
+          "last_frame": 529
+        },
+        {
+          "foot": "left",
+          "first_frame": 578,
+          "last_frame": 609
+        },
+        {
+          "foot": "left",
+          "first_frame": 616,
+          "last_frame": 642
+        },
+        {
+          "foot": "left",
+          "first_frame": 686,
+          "last_frame": 726
+        },
+        {
+          "foot": "right",
+          "first_frame": 0,
+          "last_frame": 34
+        },
+        {
+          "foot": "right",
+          "first_frame": 58,
+          "last_frame": 129
+        },
+        {
+          "foot": "right",
+          "first_frame": 191,
+          "last_frame": 255
+        },
+        {
+          "foot": "right",
+          "first_frame": 276,
+          "last_frame": 290
+        },
+        {
+          "foot": "right",
+          "first_frame": 308,
+          "last_frame": 320
+        },
+        {
+          "foot": "right",
+          "first_frame": 333,
+          "last_frame": 349
+        },
+        {
+          "foot": "right",
+          "first_frame": 392,
+          "last_frame": 409
+        },
+        {
+          "foot": "right",
+          "first_frame": 445,
+          "last_frame": 455
+        },
+        {
+          "foot": "right",
+          "first_frame": 473,
+          "last_frame": 481
+        },
+        {
+          "foot": "right",
+          "first_frame": 507,
+          "last_frame": 516
+        },
+        {
+          "foot": "right",
+          "first_frame": 558,
+          "last_frame": 586
+        },
+        {
+          "foot": "right",
+          "first_frame": 655,
+          "last_frame": 679
+        },
+        {
+          "foot": "right",
+          "first_frame": 689,
+          "last_frame": 700
+        },
+        {
+          "foot": "right",
+          "first_frame": 704,
+          "last_frame": 717
+        },
+        {
+          "foot": "right",
+          "first_frame": 720,
+          "last_frame": 727
+        },
+        {
+          "foot": "right",
+          "first_frame": 735,
+          "last_frame": 748
+        }
+      ],
+      "before": {
+        "near_floor": {
+          "windows": 765,
+          "median_m": 0.057774649222577176,
+          "p90_m": 0.13572978230337623
+        },
+        "source_supported": {
+          "windows": 369,
+          "median_m": 0.042991946707470884,
+          "p90_m": 0.09807885777923782
+        },
+        "kick_right_foot_m": 0.17321335506356514
+      },
+      "after": {
+        "near_floor": {
+          "windows": 765,
+          "median_m": 0.018467458590614497,
+          "p90_m": 0.1111629637949354
+        },
+        "source_supported": {
+          "windows": 369,
+          "median_m": 0.009643614773714941,
+          "p90_m": 0.019554268877317104
+        },
+        "kick_right_foot_m": 0.0234116145558717
+      }
+    },
+    "joint_rates": {
+      "exceeds_limit": [],
+      "left_knee_peak_rad_s": 11.489351838827133,
+      "largest_joint_rate_rad_s": 20.583874126896262,
+      "frames_at_plus_minus_pi": 0
+    },
+    "quality_checks": {
+      "raw": {
+        "reference": "raw.npz",
+        "kinematics": {
+          "frames": 749,
+          "motion_hz": 50.0,
+          "seconds": 14.96,
+          "fraction_frames_joint_limit_beyond_0p01rad": 0.0,
+          "min_sole_height_m": -0.83143,
+          "fraction_frames_floor_penetration_gt_2cm": 1.0,
+          "fraction_frames_both_feet_gt_4cm": 0.0,
+          "max_continuous_time_both_feet_gt_4cm_s": 0.0,
+          "joint_speed_rad_s_q99": 7.825,
+          "pelvis_height_m_range": [
+            -0.0209,
+            0.1316
+          ]
+        },
+        "pd": [
+          {
+            "kp_multiplier": 0.6,
+            "first_pelvis_below_0p45m_s": 0.02,
+            "min_pelvis_height_m": 0.0111,
+            "mean_joint_error_deg": 7.239,
+            "peak_unclipped_pd_torque_nm": 130.855
+          },
+          {
+            "kp_multiplier": 1.0,
+            "first_pelvis_below_0p45m_s": 0.02,
+            "min_pelvis_height_m": 0.0111,
+            "mean_joint_error_deg": 5.907,
+            "peak_unclipped_pd_torque_nm": 172.497
+          },
+          {
+            "kp_multiplier": 1.4,
+            "first_pelvis_below_0p45m_s": 0.02,
+            "min_pelvis_height_m": 0.0111,
+            "mean_joint_error_deg": 4.951,
+            "peak_unclipped_pd_torque_nm": 171.487
+          }
+        ]
+      },
+      "floor": {
+        "reference": "floor.npz",
+        "kinematics": {
+          "frames": 749,
+          "motion_hz": 50.0,
+          "seconds": 14.96,
+          "fraction_frames_joint_limit_beyond_0p01rad": 0.0,
+          "min_sole_height_m": 0.00019,
+          "fraction_frames_floor_penetration_gt_2cm": 0.0,
+          "fraction_frames_both_feet_gt_4cm": 0.0,
+          "max_continuous_time_both_feet_gt_4cm_s": 0.0,
+          "joint_speed_rad_s_q99": 7.839,
+          "pelvis_height_m_range": [
+            0.7521,
+            0.8476
+          ]
+        },
+        "pd": [
+          {
+            "kp_multiplier": 0.6,
+            "first_pelvis_below_0p45m_s": 1.2,
+            "min_pelvis_height_m": 0.0631,
+            "mean_joint_error_deg": 12.651,
+            "peak_unclipped_pd_torque_nm": 53.745
+          },
+          {
+            "kp_multiplier": 1.0,
+            "first_pelvis_below_0p45m_s": 1.46,
+            "min_pelvis_height_m": 0.0648,
+            "mean_joint_error_deg": 11.426,
+            "peak_unclipped_pd_torque_nm": 45.35
+          },
+          {
+            "kp_multiplier": 1.4,
+            "first_pelvis_below_0p45m_s": 1.56,
+            "min_pelvis_height_m": 0.0718,
+            "mean_joint_error_deg": 8.929,
+            "peak_unclipped_pd_torque_nm": 77.185
+          }
+        ]
+      },
+      "contact": {
+        "reference": "contact.npz",
+        "kinematics": {
+          "frames": 749,
+          "motion_hz": 50.0,
+          "seconds": 14.96,
+          "fraction_frames_joint_limit_beyond_0p01rad": 0.0,
+          "min_sole_height_m": 0.00019,
+          "fraction_frames_floor_penetration_gt_2cm": 0.0,
+          "fraction_frames_both_feet_gt_4cm": 0.0,
+          "max_continuous_time_both_feet_gt_4cm_s": 0.0,
+          "joint_speed_rad_s_q99": 7.839,
+          "pelvis_height_m_range": [
+            0.7521,
+            0.8476
+          ]
+        },
+        "pd": [
+          {
+            "kp_multiplier": 0.6,
+            "first_pelvis_below_0p45m_s": 1.2,
+            "min_pelvis_height_m": 0.0631,
+            "mean_joint_error_deg": 12.651,
+            "peak_unclipped_pd_torque_nm": 53.745
+          },
+          {
+            "kp_multiplier": 1.0,
+            "first_pelvis_below_0p45m_s": 1.46,
+            "min_pelvis_height_m": 0.0648,
+            "mean_joint_error_deg": 11.426,
+            "peak_unclipped_pd_torque_nm": 45.35
+          },
+          {
+            "kp_multiplier": 1.4,
+            "first_pelvis_below_0p45m_s": 1.56,
+            "min_pelvis_height_m": 0.0718,
+            "mean_joint_error_deg": 8.929,
+            "peak_unclipped_pd_torque_nm": 77.185
+          }
+        ]
+      }
+    }
+  },
+  "isaac_lab": {
+    "repository": "https://github.com/ROBOTIS-GIT/cyclo_lab",
+    "commit": "ab57a0a1c54a51b91f39af4d29378245f78069f4",
+    "ngc_image": "nvcr.io/nvidia/isaac-lab:3.0.0",
+    "physics": "isaacsim_physx",
+    "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
+    "training_started": false
+  }
+}
