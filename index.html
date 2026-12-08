@@ -142,22 +142,22 @@
 
     <section id="training" class="section training" aria-labelledby="training-title">
       <div class="section-heading">
-        <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">지금 K1이 배우는 것</h2></div>
-        <p>K1이 아일릿의 2.4초 킥을 따라가도록 제어 정책을 학습 중이다. 목표 자세를 보면서 발을 내딛고 균형을 잡는 관절 명령을 물리 시뮬레이션에서 배운다.</p>
+        <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">2.4초 킥 학습 완료</h2></div>
+        <p>아일릿의 킥을 따라가는 K1 제어 정책을 시뮬레이션에서 5,000회 학습했다. 마지막 모델과 재생 패키지를 보존했다.</p>
       </div>
 
       <div class="run-overview" aria-labelledby="run-title">
         <div class="run-progress">
           <h3 id="run-title">Cherish · 2.4s Kick Mimic</h3>
-          <div class="run-numbers"><strong>1,251<span> / 5,000회</span></strong><span class="mono">25.0%</span></div>
-          <progress max="5000" value="1251" aria-label="기록 시점 학습 진행률">25.0%</progress>
-          <p>학습 중 · <time datetime="2026-12-08T00:05:05+09:00">12월 8일 00:05:05 KST 기록</time></p>
+          <div class="run-numbers"><strong>5,000<span> / 5,000회</span></strong><span class="mono">100%</span></div>
+          <progress max="5000" value="5000" aria-label="최종 학습 진행률">100%</progress>
+          <p>결과 저장 완료 · <time datetime="2026-12-08">12월 8일 KST 확인</time></p>
         </div>
         <dl class="run-stats">
           <div><dt>학습 GPU</dt><dd>NVIDIA L4</dd></div>
           <div><dt>병렬 환경</dt><dd>4,096</dd></div>
-          <div><dt>평균 리워드</dt><dd>6.78</dd></div>
-          <div><dt>평균 에피소드 길이</dt><dd>119 스텝</dd></div>
+          <div><dt>최종 학습 보상</dt><dd>7.78</dd></div>
+          <div><dt>학습 시간</dt><dd>148.28분</dd></div>
         </dl>
       </div>
 
@@ -193,20 +193,21 @@
             </ol>
           </div>
           <div class="checkpoint">
-            <h3>체크포인트 500회와 1,000회</h3>
+            <h3>중간 체크포인트와 마지막 모델</h3>
             <table class="motion-check">
-              <thead><tr><th scope="col">Studio 기록</th><th scope="col">500회</th><th scope="col">1,000회</th></tr></thead>
+              <thead><tr><th scope="col">Studio 기록</th><th scope="col">500회</th><th scope="col">1,000회</th><th scope="col">마지막</th></tr></thead>
               <tbody>
-                <tr><th scope="row">평균 보상</th><td>5.20</td><td>6.55</td></tr>
-                <tr><th scope="row">평균 에피소드 길이</th><td>117.56</td><td>119</td></tr>
-                <tr><th scope="row">시간 제한 종료 비율</th><td>97%</td><td>99%</td></tr>
+                <tr><th scope="row">평균 보상</th><td>5.20</td><td>6.55</td><td>7.78</td></tr>
+                <tr><th scope="row">평균 에피소드 길이</th><td>117.56</td><td>119</td><td>119</td></tr>
+                <tr><th scope="row">시간 제한 종료 비율</th><td>97%</td><td>99%</td><td>100%</td></tr>
               </tbody>
             </table>
-            <p class="source-note">두 파일은 재생 패키지와 해시를 대조해 보존했다. 표는 학습 중 Studio가 집계한 수치다. 킥의 타이밍과 지지 발 미끄러짐은 같은 조건의 물리 재생에서 따로 측정한다.</p>
+            <p class="source-note">마지막 파일은 <code>model_4999.pt</code>다. 표는 Studio의 학습 에피소드 집계다. 킥의 타이밍과 지지 발 미끄러짐은 독립 물리 재생으로 평가할 항목이다.</p>
           </div>
         </div>
         <div class="record-links">
-          <a class="quiet" href="assets/studio-training-snapshot.json">학습 설정과 기록 수치</a>
+          <a class="quiet" href="assets/studio-training-result.json">최종 학습 기록</a>
+          <a class="quiet" href="assets/studio-training-snapshot.json">학습 설정과 중간 스냅샷</a>
           <a class="quiet" href="#studio-attempts">8초에서 2.4초로 바꾼 과정</a>
         </div>
       </div>

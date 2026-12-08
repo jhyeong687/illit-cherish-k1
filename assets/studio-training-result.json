@@ -1,0 +1,41 @@
+{
+  "run_name": "Cherish · 2.4s Kick Mimic",
+  "observed_date_kst": "2026-12-08",
+  "status": "completed",
+  "studio_status_text": "결과 저장 완료",
+  "reference": {
+    "robot": "ROBOTIS K1 Rev.1",
+    "input_duration_seconds": 2.4,
+    "frames": 119,
+    "control_hz": 50
+  },
+  "training": {
+    "algorithm": "PPO",
+    "gpu": "NVIDIA L4",
+    "parallel_environments": 4096,
+    "iterations_completed": 5000,
+    "iterations_target": 5000,
+    "elapsed_minutes": 148.28
+  },
+  "final_checkpoint": {
+    "file": "model_4999.pt",
+    "sha256": "8dbc8434fe95e1f58e1e0e220785cd5229a3e56e693dc5c47f42af1e16a9a70f",
+    "play_package_manifest_matches": true,
+    "dashboard_mean_reward": 7.78,
+    "dashboard_mean_episode_steps": 119,
+    "dashboard_termination_fractions": {
+      "time_limit": 1,
+      "reference_height": 0,
+      "reference_orientation": 0,
+      "end_effector_position": 0,
+      "joint_velocity_limit": 0,
+      "physics_error": 0
+    }
+  },
+  "earlier_checkpoint": {
+    "iteration": 4500,
+    "dashboard_mean_reward": 7.84
+  },
+  "metric_source": "CYCLO Studio checkpoint cards, at displayed precision",
+  "independent_physics_evaluation_completed": false
+}
