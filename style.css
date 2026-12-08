@@ -120,6 +120,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .ppo-archive { border: 1px solid var(--line); }
 .ppo-archive summary { cursor: pointer; padding: .7rem .85rem; color: var(--wine); font-weight: 700; }
 .ppo-archive .ppo-preview { inline-size: min(100%, 42rem); margin-inline: auto; }
+.ppo-eval video { aspect-ratio: 64 / 21; }
 .ppo-archive p { padding: .65rem .85rem; color: var(--muted); font-size: .88rem; }
 .ppo-note { inline-size: min(88%, 54rem); margin: .9rem auto 0; color: var(--muted); line-height: 1.75; }
 .overview { background: var(--tint); }
