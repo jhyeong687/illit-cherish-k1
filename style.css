@@ -92,7 +92,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .section-heading > p { line-height: 1.8; color: var(--muted); font-size: 1rem; max-width: 37ch; }
 .overview, .capture, .research { word-break: keep-all; overflow-wrap: anywhere; }
 .chorus { background: var(--paper); word-break: keep-all; overflow-wrap: anywhere; }
-.chorus-preview { max-inline-size: 58rem; margin-inline: auto; background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
+.chorus-preview { inline-size: min(88%, 54rem); margin-inline: auto; background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
 .chorus-preview figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
 .chorus-media { position: relative; }
 .chorus-preview video { aspect-ratio: 2 / 1; background: #191823; }
@@ -100,7 +100,10 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .chorus-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding: .65rem .85rem; }
 .chorus-controls .reference-controls { margin: 0; }
 #chorus-error, #chorus-pose-status { padding: 0 .85rem .85rem; color: var(--pink); }
-.chorus-details { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr); gap: 1.4rem clamp(1rem, 4vw, 3rem); margin-top: 1.55rem; align-items: start; }
+.isaac-playback { inline-size: min(88%, 54rem); margin: .75rem auto 0; }
+.isaac-playback summary { min-height: 44px; padding: .7rem .9rem; cursor: pointer; border: 1px solid var(--line); color: var(--wine); font-size: .9rem; font-weight: 700; }
+.isaac-playback .chorus-preview { inline-size: 100%; margin-top: .55rem; }
+.chorus-details { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr); gap: 1.4rem clamp(1rem, 4vw, 3rem); max-inline-size: 70rem; margin: 1.55rem auto 0; align-items: start; }
 .chorus-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 1vw, .8rem); }
 .chorus-stills figure { background: #24242e; color: #fbf6ff; }
 .chorus-stills img { height: auto; aspect-ratio: 1; }
@@ -144,12 +147,12 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .pose-methods p { margin: .62rem 0 .75rem; }
 .replay { background: #1b1922; color: #fff3fa; }
 .replay .eyebrow, .replay .section-heading > p { color: #efbfdc; }
-.replay-layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4.5rem); }
+.replay-layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4.5rem); max-inline-size: 68rem; margin-inline: auto; }
 .dual-player { min-width: 0; }
 .player-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
 .player-view { min-width: 0; background: #3b2b3f; }
 .player-view figcaption { color: #fff1fb; }
-.video-slot { position: relative; display: grid; aspect-ratio: .9; place-items: center; background: #1b1620; }
+.video-slot { position: relative; display: grid; aspect-ratio: 384 / 502; place-items: center; background: #1b1620; }
 .video-slot video { height: 100%; object-fit: contain; }
 .source-slot canvas {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -196,7 +199,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .run-stats > div { border-top: 1px solid #615668; padding-top: .55rem; }
 .run-stats dt { color: #e2c5df; font-size: .84rem; }
 .run-stats dd { font-family: var(--mono); letter-spacing: -.04em; font-size: clamp(1.08rem, 2.2vw, 1.78rem); font-weight: 600; }
-.studio-videos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.45rem); margin-bottom: clamp(2.3rem, 5vw, 4.7rem); }
+.studio-videos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.45rem); max-inline-size: 68rem; margin: 0 auto clamp(2.3rem, 5vw, 4.7rem); }
 .studio-video { min-width: 0; background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
 .studio-video video { aspect-ratio: 1512 / 780; background: #15151d; }
 .studio-video figcaption { align-items: start; padding: 1rem; }
@@ -271,3 +274,4 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .decisions li { grid-template-columns: 1fr; gap: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+@media (max-width: 600px) { .chorus-preview, .isaac-playback { inline-size: 100%; } }

@@ -67,6 +67,15 @@
         <p id="chorus-error" role="status" hidden>비교 영상을 불러오지 못했다. 다른 버튼을 선택하거나 페이지를 새로고침해 다시 시도해 주세요.</p>
         <p id="chorus-pose-status" role="status" hidden></p>
       </figure>
+      <details class="isaac-playback">
+        <summary>Isaac Sim에서 재생한 15초 보기</summary>
+        <figure class="chorus-preview">
+          <figcaption><span>왼쪽 · 실제 ILLIT 안무</span><span>오른쪽 · Isaac Sim K1 참조</span></figcaption>
+          <video controls playsinline preload="none" poster="assets/chorus15-isaac-poster.webp" aria-label="실제 안무와 Isaac Sim K1의 지지 발 보정 참조 동시 재생">
+            <source src="assets/chorus15-isaac-comparison.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </details>
       <div class="chorus-details">
         <div class="chorus-stills" aria-label="ViTPose로 관절을 추출한 실제 안무 사진 3장">
           <figure>
@@ -87,8 +96,8 @@
           <p>보내준 공식 영상 캡처의 회전 자세와 맞춰, 첨부 화면 녹화의 <strong>12.60–27.60초</strong>에서 회색 바지 멤버를 따라갔다. ViTPose 2D 관절점으로 GEM-X의 3D 자세를 복원하고, SOMA Retargeter로 K1 Rev.1에 맞췄다.</p>
           <h3>15초에서 확인한 결과</h3>
           <p>두 참조는 각각 <strong>50Hz·749프레임·23관절</strong>이다. 킥 구간의 지지 발 이동량은 <strong>17.32 → 2.34cm</strong>로 줄었다. 단순 관절 PD의 낙상 기준 도달 시점은 두 입력 모두 1.46초였다.</p>
-          <h3>Isaac Lab에서 이어갈 실험</h3>
-          <p>15초 참조 두 개를 <strong>Cyclo Lab + Isaac Sim PhysX</strong>용으로 준비했다. GPU에서 변환·초기화를 확인한 뒤, 같은 BeyondMimic PPO 설정에서 비교할 수 있다. 위 로봇 화면은 MuJoCo에서 재생한 목표 자세다.</p>
+          <h3>Isaac Lab 학습 전 검증</h3>
+          <p>Runpod RTX 4090에서 두 참조를 변환하고 <strong>Isaac Sim PhysX</strong>에 불러왔다. 두 조건 모두 리셋 후 8스텝 동안 참조가 진행됐고, PPO 업데이트는 0회다. 위 로봇 화면은 MuJoCo에서 재생한 목표 자세다.</p>
           <div class="record-links"><a class="quiet" href="assets/chorus15-result.json">추출·검증 데이터</a><a class="quiet" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md#후렴-15초와-isaac-lab">15초 상세 기록</a></div>
         </div>
       </div>

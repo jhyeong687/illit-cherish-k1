@@ -451,12 +451,131 @@
     "ai_sapiens_commit": "0f1ca21e657c27aacd8a84d9ad3f1c7284c1aa03",
     "ngc_image": "nvcr.io/nvidia/isaac-lab:3.0.0",
     "ngc_linux_amd64_digest": "sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+    "verified_runtime": {
+      "provider": "Runpod",
+      "base_image": "runpod/pytorch:2.2.0-cu1320-torch280-ubuntu2404",
+      "isaac_sim": "6.2.0",
+      "isaac_lab": "3.0.0",
+      "nvidia_driver": "595.112.07"
+    },
     "physics": "isaacsim_physx",
     "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
     "preflight": {
       "code_prepared": true,
-      "gpu_verified": false,
-      "planned_zero_action_steps": 8
+      "gpu_verified": true,
+      "planned_zero_action_steps": 8,
+      "results": {
+        "floor_only": {
+          "ok": true,
+          "checked_at_utc": "2026-12-08T05:43:58.752203+00:00",
+          "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
+          "backend_config": "PhysxCfg",
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "reference": "floor_only.npz",
+          "reference_sha256": "9ce324f9d500611ea236b7eeb841115f96cb88518f8356f7185e31b8228923d0",
+          "frames": 749,
+          "fps": 50,
+          "joint_names": [
+            "left_hip_pitch_joint",
+            "right_hip_pitch_joint",
+            "waist_yaw_joint",
+            "left_hip_roll_joint",
+            "right_hip_roll_joint",
+            "left_shoulder_pitch_joint",
+            "right_shoulder_pitch_joint",
+            "left_hip_yaw_joint",
+            "right_hip_yaw_joint",
+            "left_shoulder_roll_joint",
+            "right_shoulder_roll_joint",
+            "left_knee_joint",
+            "right_knee_joint",
+            "left_shoulder_yaw_joint",
+            "right_shoulder_yaw_joint",
+            "left_ankle_pitch_joint",
+            "right_ankle_pitch_joint",
+            "left_elbow_joint",
+            "right_elbow_joint",
+            "left_ankle_roll_joint",
+            "right_ankle_roll_joint",
+            "left_wrist_roll_joint",
+            "right_wrist_roll_joint"
+          ],
+          "parallel_envs": 2,
+          "control_step_seconds": 0.02,
+          "initial_frame_ids": [
+            0,
+            0
+          ],
+          "final_frame_ids": [
+            8,
+            8
+          ],
+          "zero_action_steps": 8,
+          "terminations": 2,
+          "truncations": 0,
+          "optimizer_updates": 0
+        },
+        "contact_corrected": {
+          "ok": true,
+          "checked_at_utc": "2026-12-08T05:44:07.422851+00:00",
+          "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
+          "backend_config": "PhysxCfg",
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "reference": "contact_corrected.npz",
+          "reference_sha256": "0b9190baf40e047ce94cd474171fbb99c3476a983b5ee84609c7e7a982ac10b9",
+          "frames": 749,
+          "fps": 50,
+          "joint_names": [
+            "left_hip_pitch_joint",
+            "right_hip_pitch_joint",
+            "waist_yaw_joint",
+            "left_hip_roll_joint",
+            "right_hip_roll_joint",
+            "left_shoulder_pitch_joint",
+            "right_shoulder_pitch_joint",
+            "left_hip_yaw_joint",
+            "right_hip_yaw_joint",
+            "left_shoulder_roll_joint",
+            "right_shoulder_roll_joint",
+            "left_knee_joint",
+            "right_knee_joint",
+            "left_shoulder_yaw_joint",
+            "right_shoulder_yaw_joint",
+            "left_ankle_pitch_joint",
+            "right_ankle_pitch_joint",
+            "left_elbow_joint",
+            "right_elbow_joint",
+            "left_ankle_roll_joint",
+            "right_ankle_roll_joint",
+            "left_wrist_roll_joint",
+            "right_wrist_roll_joint"
+          ],
+          "parallel_envs": 2,
+          "control_step_seconds": 0.02,
+          "initial_frame_ids": [
+            0,
+            0
+          ],
+          "final_frame_ids": [
+            8,
+            8
+          ],
+          "zero_action_steps": 8,
+          "terminations": 2,
+          "truncations": 0,
+          "optimizer_updates": 0
+        }
+      },
+      "recordings": {
+        "floor_only": {
+          "sha256": "7c6dcb091b06169a12ce48c9078bc22ef193e8ae269ed7d255d424e467f124eb"
+        },
+        "contact_corrected": {
+          "sha256": "4e999a2a5f71c2453cf12574da25e91e4d57b4ee2f4129d30ff8c6f8300252fc"
+        }
+      }
     },
     "training_started": false
   }

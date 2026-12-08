@@ -20,7 +20,9 @@
 
 발 이동량은 목표 자세를 적용한 기구학 검사에서 계산했다. 지지 후보 창은 서로 겹칠 수 있다. 처음 비교 영상에서는 오른쪽 카메라가 매 프레임 골반을 따라가 바닥이 흔들려 보였다. 새 영상에서는 왼쪽 ViTPose와 오른쪽 K1의 골반·어깨·발목 좌표를 15초 전체에서 비교해 카메라를 한 번만 맞췄다. 고정 카메라로 A와 B를 모두 렌더링했다. 영상의 **ViTPose 보기**를 켜면 왼쪽 실제 영상에 해당 시점의 원본 2D 관절점을 겹쳐 볼 수 있다. [15초 원본과 보정 참조 재생](assets/chorus15-comparison.mp4) · [바닥 높이 정렬 참조 재생](assets/chorus15-floor-comparison.mp4)
 
-Isaac용 실행 경로는 공식 **Cyclo Lab**, **Isaac Sim 6.2.0 / Isaac Lab 3.0.0**, `physics=isaacsim_physx`, `Cyclo-BeyondMimic-K1-Rev1-Dance1`이다. 두 CSV를 로보티즈 변환기로 NPZ로 만들고 각각 두 환경에서 리셋·제로 액션 8스텝을 점검하도록 스크립트를 준비했다. 이 확인에서 PPO 업데이트는 0회다. 페이지의 K1 영상과 수치는 MuJoCo 참조 검사 결과이며, RunPod의 NPZ 변환과 GPU 환경 점검은 대기 중이다. [로보티즈 학습 가이드](https://docs.robotis.com/docs/systems/aisapiens/reinforcement_learning/cyclo_lab/mimic/) · [15초 검사 데이터](assets/chorus15-result.json)
+Isaac용 실행 경로는 공식 **Cyclo Lab**, **Isaac Sim 6.2.0 / Isaac Lab 3.0.0**, `physics=isaacsim_physx`, `Cyclo-BeyondMimic-K1-Rev1-Dance1`이다. Runpod RTX 4090에서 두 CSV를 로보티즈 변환기로 NPZ로 만들었다. 각 조건은 두 PhysX 환경에서 리셋한 뒤 제로 액션으로 8스텝 진행했고, 참조 인덱스는 두 환경 모두 0에서 8로 진행했다. 각 조건에서 종료 플래그가 2회 관찰됐다. PPO 업데이트는 0회이며, 위 표의 발 이동량과 단순 PD 수치는 MuJoCo 참조 검사에서 계산했다. [로보티즈 학습 가이드](https://docs.robotis.com/docs/systems/aisapiens/reinforcement_learning/cyclo_lab/mimic/) · [15초 검사 및 GPU 결과](assets/chorus15-result.json)
+
+공식 변환기의 CLI에서 `--headless`가 거부돼 `--viz none`으로 실행했다. 검증 출력에서 길이 1의 FPS 배열을 스칼라로 변환하고, Kit를 종료하기 전에 결과를 저장하도록 고쳤다. 녹화의 Vulkan 장치 탐색 문제는 Pod에 마운트된 NVIDIA EGL 드라이버를 지정해 해결했다. 처음 녹화에서 로봇 영상이 한 자세에 멈춰 있어, 참조 자세를 적용할 때마다 PhysX를 한 스텝 진행해 렌더링을 동기화했다. 오른쪽은 Isaac Sim 고정 RGB 카메라에 담긴 K1 참조 재생이고, 왼쪽은 같은 시각의 실제 안무다. [Isaac Sim 비교 영상](assets/chorus15-isaac-comparison.mp4)
 
 ## 입력 영상과 구간 선택
 
