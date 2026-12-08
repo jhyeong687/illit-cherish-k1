@@ -110,6 +110,10 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .chorus-stills figcaption { font-size: clamp(.66rem, 1vw, .83rem); overflow-wrap: normal; }
 .chorus-details h3 { font-size: 1.2rem; letter-spacing: -.035em; }
 .chorus-details p { color: var(--muted); line-height: 1.75; margin: .45rem 0 1.05rem; }
+.isaac-training { background: var(--tint); word-break: keep-all; overflow-wrap: anywhere; }
+.ppo-preview { inline-size: min(88%, 54rem); margin-inline: auto; background: #24242e; color: #fbf6ff; }
+.ppo-preview video { aspect-ratio: 3 / 2; }
+.ppo-note { inline-size: min(88%, 54rem); margin: .9rem auto 0; color: var(--muted); line-height: 1.75; }
 .overview { background: var(--tint); }
 .experiment-paths, .research-layout {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -274,4 +278,4 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .decisions li { grid-template-columns: 1fr; gap: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
-@media (max-width: 600px) { .chorus-preview, .isaac-playback { inline-size: 100%; } }
+@media (max-width: 600px) { .chorus-preview, .isaac-playback, .ppo-preview, .ppo-note { inline-size: 100%; } }

@@ -103,6 +103,20 @@
       </div>
     </section>
 
+    <section id="isaac-training" class="section isaac-training" aria-labelledby="isaac-training-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">ISAAC SIM / PHYSX</p><h2 id="isaac-training-title">15초 안무 학습</h2></div>
+        <p>같은 K1 정책 구조로 두 참조를 비교한다. A는 바닥 높이만 정렬했고, B는 지지 발 경로도 보정했다.</p>
+      </div>
+      <figure class="ppo-preview">
+        <video controls playsinline preload="none" poster="assets/ppo-a-early.webp" aria-label="Isaac Sim PPO 학습에 참여한 K1 아홉 대의 실제 상태를 재생한 영상">
+          <source src="assets/ppo-a-early.mp4" type="video/mp4">
+        </video>
+        <figcaption>조건 A의 초기 학습 · 2,048개 PhysX 환경에서 선택한 9대의 실제 상태를 K1 3D 모델로 재생했다.</figcaption>
+      </figure>
+      <p class="ppo-note">학습 설정은 조건당 2,048개 병렬 환경, PPO 업데이트 5,000회다. 학습 완료 후 같은 기준으로 15초 완주율, 킥 시점의 지지 발 이동량, 관절 오차를 계산한다.</p>
+    </section>
+
     <section id="overview" class="section overview" aria-labelledby="overview-title">
       <div class="section-heading">
         <div><h2 id="overview-title">처음 실험한 8초와 2.4초</h2></div>
