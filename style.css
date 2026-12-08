@@ -122,6 +122,23 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .ppo-archive .ppo-preview { inline-size: min(100%, 42rem); margin-inline: auto; }
 .ppo-eval video { aspect-ratio: 64 / 21; }
 .ppo-archive p { padding: .65rem .85rem; color: var(--muted); font-size: .88rem; }
+.ppo-replay { background: var(--paper); }
+.ppo-replay-body { padding: .65rem .85rem .85rem; }
+.ppo-replay-body p { padding: .35rem 0; }
+.ppo-replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .45rem 0; }
+.ppo-replay-controls button, .ppo-clip-label select {
+  padding: .38rem .55rem; border: 1px solid var(--line); border-radius: .22rem; font: inherit;
+  background: var(--paper); color: var(--ink);
+}
+.ppo-replay-controls button { cursor: pointer; font-size: .84rem; }
+.ppo-replay-controls button[aria-pressed=true] { background: var(--wine); color: white; }
+.ppo-clip-label { display: flex; align-items: center; gap: .55rem; font-size: .9rem; }
+.ppo-replay canvas { display: block; inline-size: 100%; block-size: auto; background: #1a1723; }
+.ppo-replay canvas[hidden], .ppo-replay [hidden] { display: none; }
+.ppo-replay canvas[data-view=close] { cursor: grab; touch-action: none; }
+.ppo-replay canvas[data-view=close]:active { cursor: grabbing; }
+.ppo-timeline input { flex: 1 1 9rem; min-width: 0; accent-color: var(--wine); }
+.ppo-timeline output { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
 .ppo-note { inline-size: min(88%, 54rem); margin: .9rem auto 0; color: var(--muted); line-height: 1.75; }
 .overview { background: var(--tint); }
 .experiment-paths, .research-layout {
