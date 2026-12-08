@@ -92,7 +92,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .section-heading > p { line-height: 1.8; color: var(--muted); font-size: 1rem; max-width: 37ch; }
 .overview, .capture, .research { word-break: keep-all; overflow-wrap: anywhere; }
 .chorus { background: var(--paper); word-break: keep-all; overflow-wrap: anywhere; }
-.chorus-preview { background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
+.chorus-preview { max-inline-size: 58rem; margin-inline: auto; background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
 .chorus-preview figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
 .chorus-media { position: relative; }
 .chorus-preview video { aspect-ratio: 2 / 1; background: #191823; }
