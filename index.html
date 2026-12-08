@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=ppo-replay">
+  <link rel="stylesheet" href="style.css?v=ppo-a-final">
   <script defer src="evidence.js"></script>
   <script defer src="site.js?v=chorus"></script>
   <script type="module" src="ppo-replay/viewer.js"></script>
@@ -22,7 +22,7 @@
       <a href="#overview">실험 안내</a>
       <a href="#chorus">15초 후렴</a>
       <a class="artist-mark" href="https://beliftlab.com/artist/profile/ILLIT" aria-label="ILLIT 공식 프로필"><span aria-hidden="true"></span></a>
-      <a href="#training">CYCLO 학습</a>
+      <a href="#ppo-a-final">최종 결과</a>
       <a href="#log">실험 기록</a>
     </nav>
     <a class="source-nav" href="https://github.com/jhyeong687/illit-cherish-k1">GitHub</a>
@@ -107,7 +107,7 @@
     <section id="isaac-training" class="section isaac-training" aria-labelledby="isaac-training-title">
       <div class="section-heading">
         <div><p class="mono eyebrow">ISAAC SIM / PHYSX</p><h2 id="isaac-training-title">15초 안무 학습</h2></div>
-        <p>같은 K1 정책 구조로 두 참조를 비교한다. A는 바닥 높이만 정렬했고, B는 지지 발 경로도 보정했다.</p>
+        <p>바닥 높이를 정렬한 참조 A로 K1을 학습했다. 실제 학습 자세와 최종 정책의 평가 결과를 볼 수 있다.</p>
       </div>
       <div class="ppo-media">
         <details class="ppo-archive ppo-replay" id="ppo-replay">
@@ -117,6 +117,8 @@
               <select id="ppo-clip">
                 <option value="seed42-a-step036025.ckr.gz">A · 36,025스텝부터</option>
                 <option value="seed42-a-step048025.ckr.gz">A · 48,025스텝부터</option>
+                <option value="seed42-a-step084025.ckr.gz">A · 84,025스텝부터</option>
+                <option value="seed42-a-step108025.ckr.gz">A · 108,025스텝부터</option>
               </select>
             </label>
             <p class="ppo-replay-status" id="ppo-replay-status" role="status"></p>
@@ -179,14 +181,38 @@
           </figure>
           <p>32번 중 <code>model_500</code>은 26번, <code>model_2000</code>은 32번이 종료 조건 없이 14.96초에 도달했다. 영상은 <code>model_500</code>의 평가 시행이다. <a href="assets/cherish-k1-ppo-interim.pdf">중간 보고서 PDF</a></p>
         </details>
-      </div>
-      <p class="ppo-note">학습 설정은 조건당 2,048개 병렬 환경, PPO 업데이트 5,000회다. 학습 완료 후 같은 기준으로 15초 완주율, 킥 시점의 지지 발 이동량, 관절 오차를 계산한다.</p>
+
+        <details class="ppo-archive" id="ppo-a-final" open>
+          <summary>조건 A 최종 평가 · 5,000회 학습 완료</summary>
+          <div class="ppo-replay-body">
+            <div class="ppo-final-metrics">
+              <div><strong>31/32</strong><span>14.96초 완주</span></div>
+              <div><strong>5,000</strong><span>PPO 업데이트</span></div>
+              <div><strong>2,048</strong><span>병렬 학습 환경</span></div>
+            </div>
+            <p>학습 시드 42의 최종 정책에 초기 교란을 적용해 32회 평가했다. 조건 B는 다음 실험으로 남겨 두었다.</p>
+            <figure class="ppo-preview ppo-eval">
+              <video controls playsinline preload="none" poster="assets/ppo-final-a.webp" aria-label="A 최종 정책 평가와 실제 안무">
+                <source src="assets/ppo-final-a.mp4" type="video/mp4">
+              </video>
+              <figcaption>첫 완주 시행 0. 왼쪽 실제 안무, 오른쪽 PhysX 평가의 K1.</figcaption>
+            </figure>
+            <div style="overflow-x:auto"><table>
+              <thead><tr><th>조건</th><th>완주</th><th>킥까지 도달</th><th>킥 구간 오른발 이동</th><th>관절 오차</th></tr></thead>
+              <tbody><tr><th>A · 높이 정렬</th><td>31/32</td><td>31</td><td>1.46cm</td><td>0.140rad</td></tr></tbody>
+            </table></div>
+            <div class="record-links"><a href="assets/cherish-k1-ppo-a-final.pdf">조건 A 최종 보고서 PDF</a><a href="assets/ppo-a-final-results.json">평가 수치 JSON</a></div>
+            <figure><img src="assets/ppo-a-final-learning.png" alt="조건 A의 PPO 보상과 학습 에피소드 길이" loading="lazy"><figcaption>학습 보상과 에피소드 길이. 점선은 A를 중간 체크포인트에서 재개한 위치다.</figcaption></figure>
+          </div>
+        </details>
+          </div>
+      <p class="ppo-note">학습 설정은 조건당 2,048개 병렬 환경, PPO 업데이트 5,000회다. 이번 실행은 조건 A의 학습과 평가까지 완료했다. 조건 B는 다음 실험으로 남겼다.</p>
     </section>
 
     <section id="overview" class="section overview" aria-labelledby="overview-title">
       <div class="section-heading">
-        <div><h2 id="overview-title">처음 실험한 8초와 2.4초</h2></div>
-        <p>같은 영상에서 두 가지 작업을 했다. 맥에서는 K1이 따라갈 목표 자세를 만들고 보정했다. CYCLO에서는 짧은 킥을 따라갈 제어 모델을 학습했다.</p>
+        <div><h2 id="overview-title">8초 참조에서 확인한 점</h2></div>
+        <p>15초 후렴으로 넘어가기 전에, 짧은 구간에서 K1의 관절과 지지 발 경로를 확인했다.</p>
       </div>
       <div class="experiment-paths">
         <article>
@@ -194,12 +220,6 @@
           <p class="path-flow">원본 영상 → 사람의 2D 관절점 → 3D 자세 → K1 관절과 몸통 경로</p>
           <p>시간별 목표 자세를 <strong>참조 모션</strong>이라고 부른다. 사람이 한 발로 버티는 킥에서 로봇의 지지 발이 움직이는 문제를 찾고, 바닥 높이를 맞춘 참조와 지지 발까지 보정한 참조를 비교했다.</p>
           <div class="record-links"><a href="#capture">모션캡처 원리</a><a href="#replay">8초 비교 영상</a><a href="#contact">지지 발 보정 결과</a></div>
-        </article>
-        <article>
-          <h3>2.4초 <span>· CYCLO에서 학습한 정책</span></h3>
-          <p class="path-flow">짧은 킥 영상 → Studio에서 생성한 참조 → PPO → K1 제어 모델</p>
-          <p>8초 Studio 입력이 막혀 짧은 영상으로 참조를 새로 생성했다. 현재 로봇 상태를 보고 관절 명령을 내는 모델을 <strong>정책</strong>이라고 부른다. 이 정책을 시뮬레이션에서 5,000회 업데이트했다.</p>
-          <div class="record-links"><a href="#training">강화학습 원리와 결과</a><a href="#research">연구 질문과 다음 검증</a></div>
         </article>
       </div>
     </section>
@@ -317,6 +337,46 @@
       </ol>
     </section>
 
+    <section id="research" class="section research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <div><h2 id="research-title">지지 발을 보정하면<br class="desktop"> 킥이 더 안정적일까?</h2></div>
+        <p>같은 안무에서 지지 발 정보로 참조 자세를 보정하면, 시뮬레이터의 K1이 킥 타이밍을 지키면서 더 자주 완주할 수 있는지 묻는 실험이다.</p>
+      </div>
+      <div class="research-layout">
+        <div>
+          <h3>선행 사례와 이 실험의 기여</h3>
+          <p>로보티즈의 CORTIS 〈REDRED〉는 영상 추출부터 K1 강화학습과 시연까지 공개했다. OH! GYM! 1기의 연세대 RoboIN은 학습 전 발 높이와 관절 속도 검사를 기록했고 서울대 SHAPE는 K-pop 안무를 시연했다. SOMA와 선행 연구에도 지면 접촉을 이용한 발 보정이 있다.</p>
+          <p>이 프로젝트에서는 〈Cherish〉의 킥에서 움직이는 발과 지지 발을 영상으로 구분하고, 같은 8초 안무의 두 참조를 만들어 <strong>수평 경로 보정의 효과를 비교</strong>했다. 킥에서 지지 발 이동량은 <strong>16.50cm에서 2.20cm</strong>로 줄었다. 현재 기여는 참조 모션 보정과 정량 비교까지이며, 학습된 정책의 균형 개선은 검증할 가설이다.</p>
+          <div class="record-links"><a href="https://www.youtube.com/watch?v=NeL2BmgcFJs">REDRED 시연</a><a href="https://github.com/verithm/robotis-ohgym-roboin">RoboIN 코드</a><a href="https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/robot-configuration-reference.md#contact-guided-foot-stabilization">SOMA 지지 발 안정화</a><a href="https://arxiv.org/abs/2603.09956">접촉을 고려한 리타게팅 연구</a><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md#oh-gym-선행-사례와-방법-점검">OH! GYM! 사례 비교</a></div>
+        </div>
+        <div>
+          <h3>다음 시뮬레이션에서 확인할 것</h3>
+          <p>15초 후렴의 두 입력을 Isaac Lab에서 같은 PPO 설정으로 각각 학습하고, 학습의 초기 난수를 바꿔 같은 비교를 반복할 계획이다. 저장한 2.4초 Studio 정책은 짧은 킥의 독립 재생 평가에 쓸 수 있다.</p>
+          <dl class="comparison-plan">
+            <div><dt>A</dt><dd>15초 · 바닥 높이 정렬</dd></div>
+            <div><dt>B</dt><dd>15초 · 바닥 높이 정렬 + 지지 발 보정</dd></div>
+          </dl>
+          <p>같은 초기 상태와 평가 조건에서 <strong>15초 완주율, 회전과 킥 타이밍 오차, 지지 발 미끄러짐</strong>을 기록한다. 2.4초 Studio 학습은 두 입력의 비교와 별도의 실행이다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="log" class="section log" aria-labelledby="log-title">
+      <div class="section-heading">
+        <div><p class="mono eyebrow">EXPERIMENT RECORD</p><h2 id="log-title">무엇이 막혔고, 어떻게 고쳤나</h2></div>
+        <p>사용한 구간, 모델 리비전, 보정 전후 지표와 재현 절차를 기록했다.</p>
+      </div>
+      <ul class="decisions">
+        <li><strong>영상 파일 요청에서 403</strong><span>사용자가 제공한 화면 녹화로 추출 경로를 바꿨다. 회전 정보를 반영해 가로 영상으로 정규화했다.</span></li>
+        <li><strong>대형이 바뀌면서 사람끼리 겹침</strong><span>오른쪽 한 사람을 고정 박스로 추적했다. Studio 입력은 전신이 가장 선명한 후반 8초를 사용했다.</span></li>
+        <li><strong>발바닥과 관절 한계 검사</strong><span data-metric="qc-summary"></span></li>
+        <li><strong>왼쪽 무릎 속도 초과</strong><span>재생 4.12초에서 12.27rad/s를 기록했다. 인접한 두 샘플을 각각 약 1° 보정해 최고 11.43rad/s로 낮추고, 두 비교 버전에 똑같이 적용했다.</span></li>
+      </ul>
+      <a class="button outline" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md">실험 기록 열기</a>
+    </section>
+
+    <details class="studio-archive" id="studio-archive">
+      <summary>이전 실험 · CYCLO 2.4초 킥</summary>
     <section id="training" class="section training" aria-labelledby="training-title">
       <div class="section-heading">
         <div><p class="mono eyebrow">CYCLO / MIMIC</p><h2 id="training-title">2.4초 킥 학습 완료</h2></div>
@@ -340,7 +400,7 @@
 
       <div class="studio-videos">
         <figure class="studio-video">
-          <video controls playsinline muted preload="metadata" poster="assets/studio-training-poster.webp" aria-label="실제 CYCLO 병렬 학습 대시보드 녹화" aria-describedby="studio-training-caption">
+          <video controls playsinline muted preload="none" poster="assets/studio-training-poster.webp" aria-label="실제 CYCLO 병렬 학습 대시보드 녹화" aria-describedby="studio-training-caption">
             <source src="assets/studio-training.mp4" type="video/mp4">
           </video>
           <figcaption id="studio-training-caption">
@@ -349,7 +409,7 @@
           </figcaption>
         </figure>
         <figure class="studio-video">
-          <video controls playsinline muted preload="metadata" poster="assets/studio-kick-poster.webp" aria-label="실제 안무와 K1 킥의 CYCLO 참조 미리보기 녹화" aria-describedby="studio-kick-caption">
+          <video controls playsinline muted preload="none" poster="assets/studio-kick-poster.webp" aria-label="실제 안무와 K1 킥의 CYCLO 참조 미리보기 녹화" aria-describedby="studio-kick-caption">
             <source src="assets/studio-kick-preview.mp4" type="video/mp4">
           </video>
           <figcaption id="studio-kick-caption">
@@ -409,43 +469,8 @@
       </div>
     </section>
 
-    <section id="research" class="section research" aria-labelledby="research-title">
-      <div class="section-heading">
-        <div><h2 id="research-title">지지 발을 보정하면<br class="desktop"> 킥이 더 안정적일까?</h2></div>
-        <p>같은 안무에서 지지 발 정보로 참조 자세를 보정하면, 시뮬레이터의 K1이 킥 타이밍을 지키면서 더 자주 완주할 수 있는지 묻는 실험이다.</p>
-      </div>
-      <div class="research-layout">
-        <div>
-          <h3>선행 사례와 이 실험의 기여</h3>
-          <p>로보티즈의 CORTIS 〈REDRED〉는 영상 추출부터 K1 강화학습과 시연까지 공개했다. OH! GYM! 1기의 연세대 RoboIN은 학습 전 발 높이와 관절 속도 검사를 기록했고 서울대 SHAPE는 K-pop 안무를 시연했다. SOMA와 선행 연구에도 지면 접촉을 이용한 발 보정이 있다.</p>
-          <p>이 프로젝트에서는 〈Cherish〉의 킥에서 움직이는 발과 지지 발을 영상으로 구분하고, 같은 8초 안무의 두 참조를 만들어 <strong>수평 경로 보정의 효과를 비교</strong>했다. 킥에서 지지 발 이동량은 <strong>16.50cm에서 2.20cm</strong>로 줄었다. 현재 기여는 참조 모션 보정과 정량 비교까지이며, 학습된 정책의 균형 개선은 검증할 가설이다.</p>
-          <div class="record-links"><a href="https://www.youtube.com/watch?v=NeL2BmgcFJs">REDRED 시연</a><a href="https://github.com/verithm/robotis-ohgym-roboin">RoboIN 코드</a><a href="https://github.com/NVIDIA/soma-retargeter/blob/main/documentation/robot-configuration-reference.md#contact-guided-foot-stabilization">SOMA 지지 발 안정화</a><a href="https://arxiv.org/abs/2603.09956">접촉을 고려한 리타게팅 연구</a><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md#oh-gym-선행-사례와-방법-점검">OH! GYM! 사례 비교</a></div>
-        </div>
-        <div>
-          <h3>다음 시뮬레이션에서 확인할 것</h3>
-          <p>15초 후렴의 두 입력을 Isaac Lab에서 같은 PPO 설정으로 각각 학습하고, 학습의 초기 난수를 바꿔 같은 비교를 반복할 계획이다. 저장한 2.4초 Studio 정책은 짧은 킥의 독립 재생 평가에 쓸 수 있다.</p>
-          <dl class="comparison-plan">
-            <div><dt>A</dt><dd>15초 · 바닥 높이 정렬</dd></div>
-            <div><dt>B</dt><dd>15초 · 바닥 높이 정렬 + 지지 발 보정</dd></div>
-          </dl>
-          <p>같은 초기 상태와 평가 조건에서 <strong>15초 완주율, 회전과 킥 타이밍 오차, 지지 발 미끄러짐</strong>을 기록한다. 2.4초 Studio 학습은 두 입력의 비교와 별도의 실행이다.</p>
-        </div>
-      </div>
-    </section>
 
-    <section id="log" class="section log" aria-labelledby="log-title">
-      <div class="section-heading">
-        <div><p class="mono eyebrow">EXPERIMENT RECORD</p><h2 id="log-title">무엇이 막혔고, 어떻게 고쳤나</h2></div>
-        <p>사용한 구간, 모델 리비전, 보정 전후 지표와 재현 절차를 기록했다.</p>
-      </div>
-      <ul class="decisions">
-        <li><strong>영상 파일 요청에서 403</strong><span>사용자가 제공한 화면 녹화로 추출 경로를 바꿨다. 회전 정보를 반영해 가로 영상으로 정규화했다.</span></li>
-        <li><strong>대형이 바뀌면서 사람끼리 겹침</strong><span>오른쪽 한 사람을 고정 박스로 추적했다. Studio 입력은 전신이 가장 선명한 후반 8초를 사용했다.</span></li>
-        <li><strong>발바닥과 관절 한계 검사</strong><span data-metric="qc-summary"></span></li>
-        <li><strong>왼쪽 무릎 속도 초과</strong><span>재생 4.12초에서 12.27rad/s를 기록했다. 인접한 두 샘플을 각각 약 1° 보정해 최고 11.43rad/s로 낮추고, 두 비교 버전에 똑같이 적용했다.</span></li>
-      </ul>
-      <a class="button outline" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md">실험 기록 열기</a>
-    </section>
+    </details>
   </main>
   <footer class="bottom">
     <div><p class="wordmark">CHERISH <span>/</span> K1</p><p>이진형 · 독립 시뮬레이션 프로젝트</p></div>

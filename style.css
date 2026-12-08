@@ -308,3 +308,17 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .chorus-preview, .isaac-playback, .ppo-media, .ppo-note { inline-size: 100%; }
   .ppo-pair { grid-template-columns: 1fr; }
 }
+
+
+/* Final A evaluation */
+#ppo-a-final { background: var(--paper); }
+#ppo-a-final table { margin: .75rem 0; font-variant-numeric: tabular-nums; }
+#ppo-a-final .ppo-eval { inline-size: 100%; margin: .5rem 0 .9rem; }
+#ppo-a-final .record-links { margin: .75rem 0; }
+.ppo-final-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
+.ppo-final-metrics div { min-width: 0; background: var(--tint); border-top: 2px solid var(--wine); padding: .6rem; }
+.ppo-final-metrics strong { display: block; color: var(--wine); font-size: clamp(1.15rem, 3vw, 2.3rem); line-height: 1.1; }
+.ppo-final-metrics span { color: var(--muted); font-size: .76rem; }
+#overview .experiment-paths { grid-template-columns: 1fr; }
+.studio-archive { max-inline-size: 68rem; margin: 1.25rem auto; border: 1px solid var(--line); background: var(--paper); }
+.studio-archive > summary { cursor: pointer; padding: .8rem 1rem; color: var(--muted); font-weight: 700; }

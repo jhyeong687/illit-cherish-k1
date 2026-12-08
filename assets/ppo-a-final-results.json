@@ -1,0 +1,39 @@
+{
+  "training_seed": 42,
+  "training_parallel_envs": 2048,
+  "updates": 5000,
+  "evaluation_seed": 901,
+  "physics": "isaacsim_physx",
+  "kick_window_seconds": [
+    13.12,
+    13.32
+  ],
+  "a": {
+    "checkpoint": "model_4999.pt",
+    "reference": "floor_only.npz",
+    "evaluation_trials": 32,
+    "completed": 31,
+    "completion_rate": 0.96875,
+    "median_survival_seconds": 14.96,
+    "kick_window_alive_count": 31,
+    "median_kick_ankle_excursion_cm": 1.4582818746566772,
+    "median_kick_contact_fraction": 1.0,
+    "median_joint_mae_rad": 0.1404036283493042,
+    "first_failure_term_count": {
+      "time_out": 0,
+      "anchor_height": 0,
+      "anchor_ori": 0,
+      "end_body_pos": 1,
+      "joint_vel_explosion": 0,
+      "physx_nan": 0
+    }
+  },
+  "previews": {
+    "a": {
+      "trial": 0,
+      "example": "complete",
+      "file": "a-with-video.mp4"
+    }
+  },
+  "b_state": "deferred"
+}

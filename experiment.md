@@ -1,4 +1,4 @@
-# ILLIT 〈Cherish (My Love)〉 K1 시뮬레이션 준비 기록
+# ILLIT 〈Cherish (My Love)〉 K1 시뮬레이션 실험 기록
 
 2026년 12월 7~8일 · 영상 추출, 로컬 검증 및 CYCLO Studio 학습 기록
 
@@ -44,6 +44,11 @@ Runpod의 RTX 4090에서 조건당 2,048개 PhysX 환경, 5,000회 PPO 업데이
 같은 방식으로 A의 `model_2000.pt`도 평가해 **32/32회 완주**를 관찰했다. 종료 전 시행별 관절 평균 절대오차의 중앙값은 `model_500`의 0.185rad에서 `model_2000`의 0.159rad로 내려갔다. 이 비교는 조건 A의 학습 진행을 보여준다.
 
 [프로젝트 페이지의 2,048대 다시 보기](https://jhyeong687.github.io/illit-cherish-k1/#ppo-replay)에는 조건 A의 36,025 및 48,025 환경 스텝에서 시작하는 기록을 저장했다. 각 기록은 25fps 원본에서 3프레임마다 남긴 125장으로 구성했다. 같은 시각에 전체 3D, 3D 근접, 전체 관절로 전환하거나 근접 카메라를 직접 조작할 수 있다. [재생 데이터와 K1 메시 출처](ppo-replay/NOTICE.md)
+
+
+### 조건 A 최종 학습과 평가
+
+조건 A는 2,048개 PhysX 환경에서 PPO 업데이트 5,000회를 끝냈다. `model_4999.pt`를 보관했고 시드 901에서 **31/32회가 14.96초 완주**했다. 조건 B는 이번에 시작하지 않았고 참조 데이터를 보관했다. [최종 평가 영상](assets/ppo-final-a.mp4) · [측정 결과](assets/ppo-a-final-results.json) · [조건 A 보고서](assets/cherish-k1-ppo-a-final.pdf)
 
 ## 입력 영상과 구간 선택
 
