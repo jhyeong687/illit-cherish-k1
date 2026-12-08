@@ -312,7 +312,11 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 
 /* Final A evaluation */
 #ppo-a-final { background: var(--paper); }
-#ppo-a-final table { margin: .75rem 0; font-variant-numeric: tabular-nums; }
+#ppo-a-final table { inline-size: 100%; margin: .75rem 0; border-collapse: collapse; font-size: .87rem; font-variant-numeric: tabular-nums; }
+#ppo-a-final th, #ppo-a-final td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
+#ppo-a-final thead { background: var(--tint); color: var(--wine); }
+#ppo-a-final tbody th { color: var(--wine); }
+#ppo-a-final td { white-space: nowrap; }
 #ppo-a-final .ppo-eval { inline-size: 100%; margin: .5rem 0 .9rem; }
 #ppo-a-final .record-links { margin: .75rem 0; }
 .ppo-final-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
@@ -322,3 +326,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 #overview .experiment-paths { grid-template-columns: 1fr; }
 .studio-archive { max-inline-size: 68rem; margin: 1.25rem auto; border: 1px solid var(--line); background: var(--paper); }
 .studio-archive > summary { cursor: pointer; padding: .8rem 1rem; color: var(--muted); font-weight: 700; }
+@media (max-width: 500px) {
+  #ppo-a-final table { font-size: .73rem; }
+  #ppo-a-final th, #ppo-a-final td { padding: .45rem .25rem; }
+}
