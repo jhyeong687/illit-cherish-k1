@@ -70,6 +70,33 @@
     "reconstruction": "ROBOTIS GEM-X, fixed camera",
     "retargeter": "SOMA Retargeter, Newton/Warp CPU"
   },
+  "render": {
+    "mode": "one_fixed_perspective_for_both_references",
+    "crop_xywh": [
+      738,
+      52,
+      512,
+      512
+    ],
+    "camera": {
+      "azimuth": 248.0,
+      "elevation": 2.0,
+      "distance": 3.50532,
+      "x": 0.63311,
+      "y": 0.22355,
+      "height": 0.889
+    },
+    "matched_landmarks": [
+      "pelvis",
+      "left_shoulder_roll_link",
+      "right_shoulder_roll_link",
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "matched_samples": 2250,
+    "median_landmark_error_px": 27.04,
+    "initial_median_landmark_error_px": 90.63
+  },
   "reference": {
     "robot": "K1 Rev.1",
     "fps": 50,
@@ -421,9 +448,16 @@
   "isaac_lab": {
     "repository": "https://github.com/ROBOTIS-GIT/cyclo_lab",
     "commit": "ab57a0a1c54a51b91f39af4d29378245f78069f4",
+    "ai_sapiens_commit": "0f1ca21e657c27aacd8a84d9ad3f1c7284c1aa03",
     "ngc_image": "nvcr.io/nvidia/isaac-lab:3.0.0",
+    "ngc_linux_amd64_digest": "sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
     "physics": "isaacsim_physx",
     "task": "Cyclo-BeyondMimic-K1-Rev1-Dance1",
+    "preflight": {
+      "code_prepared": true,
+      "gpu_verified": false,
+      "planned_zero_action_steps": 8
+    },
     "training_started": false
   }
 }

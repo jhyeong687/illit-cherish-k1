@@ -94,11 +94,17 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .chorus { background: var(--paper); word-break: keep-all; overflow-wrap: anywhere; }
 .chorus-preview { background: #24242e; border: 1px solid #555366; color: #fbf6ff; }
 .chorus-preview figcaption { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.chorus-media { position: relative; }
 .chorus-preview video { aspect-ratio: 2 / 1; background: #191823; }
-.chorus-preview .reference-controls { margin: 0; padding: .65rem .85rem; }
-#chorus-error { padding: 0 .85rem .85rem; color: var(--pink); }
+.chorus-media canvas { position: absolute; inset: 0 auto auto 0; width: 50%; height: 100%; pointer-events: none; }
+.chorus-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding: .65rem .85rem; }
+.chorus-controls .reference-controls { margin: 0; }
+#chorus-error, #chorus-pose-status { padding: 0 .85rem .85rem; color: var(--pink); }
 .chorus-details { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr); gap: 1.4rem clamp(1rem, 4vw, 3rem); margin-top: 1.55rem; align-items: start; }
-.chorus-details figure { background: #24242e; color: #fbf6ff; }
+.chorus-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 1vw, .8rem); }
+.chorus-stills figure { background: #24242e; color: #fbf6ff; }
+.chorus-stills img { height: auto; aspect-ratio: 1; }
+.chorus-stills figcaption { font-size: clamp(.66rem, 1vw, .83rem); overflow-wrap: normal; }
 .chorus-details h3 { font-size: 1.2rem; letter-spacing: -.035em; }
 .chorus-details p { color: var(--muted); line-height: 1.75; margin: .45rem 0 1.05rem; }
 .overview { background: var(--tint); }

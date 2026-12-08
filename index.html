@@ -47,31 +47,48 @@
     <section id="chorus" class="section chorus" aria-labelledby="chorus-title">
       <div class="section-heading">
         <div><p class="mono eyebrow">ILLIT / K1 REV.1</p><h2 id="chorus-title">후렴부터 15초</h2></div>
-        <p>공식 고정캠 <strong>39.5–54.5초</strong>의 ‘Boy, I’ 회전부터 시작한다. 양쪽의 재생 시각과 전신 구도를 맞췄다. <a href="https://www.youtube.com/watch?v=bD9aJN48kuE&amp;t=39s">공식 안무에서 보기</a></p>
+        <p>공식 고정캠 <strong>39.5–54.5초</strong>의 ‘Boy, I’ 회전부터 시작한다. 왼쪽 영상의 골반·어깨·발목을 기준으로 오른쪽 K1의 각도와 화면 속 크기를 맞추고, 15초 내내 같은 카메라를 썼다. <a href="https://www.youtube.com/watch?v=bD9aJN48kuE&amp;t=39s">공식 안무에서 보기</a></p>
       </div>
       <figure class="chorus-preview">
         <figcaption><span>왼쪽 · 실제 ILLIT 안무</span><span id="chorus-variant">오른쪽 · K1 지지 발 보정</span></figcaption>
-        <video id="chorus-video" controls playsinline preload="metadata" poster="assets/chorus15-poster.webp" aria-label="실제 후렴 안무와 K1 참조 동시 재생">
-          <source src="assets/chorus15-comparison.mp4" type="video/mp4">
-        </video>
-        <div class="reference-controls" role="group" aria-label="15초 K1 참조 선택">
-          <button type="button" aria-pressed="true" data-chorus-src="assets/chorus15-comparison.mp4">지지 발 보정</button>
-          <button type="button" aria-pressed="false" data-chorus-src="assets/chorus15-floor-comparison.mp4">바닥 높이만 정렬</button>
+        <div class="chorus-media">
+          <video id="chorus-video" controls playsinline preload="metadata" poster="assets/chorus15-poster.webp" aria-label="실제 후렴 안무와 K1 참조 동시 재생">
+            <source src="assets/chorus15-comparison.mp4" type="video/mp4">
+          </video>
+          <canvas id="chorus-pose" width="512" height="512" aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="chorus-controls">
+          <div class="reference-controls" role="group" aria-label="15초 K1 참조 선택">
+            <button type="button" aria-pressed="true" data-chorus-src="assets/chorus15-comparison.mp4">지지 발 보정</button>
+            <button type="button" aria-pressed="false" data-chorus-src="assets/chorus15-floor-comparison.mp4">바닥 높이만 정렬</button>
+          </div>
+          <label class="overlay-toggle"><input type="checkbox" id="show-chorus-pose">ViTPose 보기</label>
         </div>
         <p id="chorus-error" role="status" hidden>비교 영상을 불러오지 못했다. 다른 버튼을 선택하거나 페이지를 새로고침해 다시 시도해 주세요.</p>
+        <p id="chorus-pose-status" role="status" hidden></p>
       </figure>
       <div class="chorus-details">
-        <figure>
-          <a href="assets/chorus15-tracks.webp" aria-label="15초 ViTPose 관절점 프레임 18개 원본 크기로 열기"><img src="assets/chorus15-tracks.webp" alt="0.00초부터 14.97초까지 같은 멤버를 추적한 ViTPose 관절점 18컷" loading="lazy" width="1272" height="885"></a>
-          <figcaption><span>ViTPose 추적 · 18컷</span><a href="assets/chorus15-tracks.webp">원본 크기로 보기 ↗</a></figcaption>
-        </figure>
+        <div class="chorus-stills" aria-label="ViTPose로 관절을 추출한 실제 안무 사진 3장">
+          <figure>
+            <img src="assets/chorus15-pose-0.webp" alt="회전이 시작되는 순간의 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
+            <figcaption>0.00초 · 회전 시작</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/chorus15-pose-238.webp" alt="무릎을 굽히는 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
+            <figcaption>7.93초 · 무릎 굽힘</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/chorus15-pose-396.webp" alt="한 발을 들어 올리는 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
+            <figcaption>13.20초 · 킥</figcaption>
+          </figure>
+        </div>
         <div>
           <h3>어떤 데이터를 썼나</h3>
           <p>보내준 공식 영상 캡처의 회전 자세와 맞춰, 첨부 화면 녹화의 <strong>12.60–27.60초</strong>에서 회색 바지 멤버를 따라갔다. ViTPose 2D 관절점으로 GEM-X의 3D 자세를 복원하고, SOMA Retargeter로 K1 Rev.1에 맞췄다.</p>
           <h3>15초에서 확인한 결과</h3>
           <p>두 참조는 각각 <strong>50Hz·749프레임·23관절</strong>이다. 킥 구간의 지지 발 이동량은 <strong>17.32 → 2.34cm</strong>로 줄었다. 단순 관절 PD의 낙상 기준 도달 시점은 두 입력 모두 1.46초였다.</p>
           <h3>Isaac Lab에서 이어갈 실험</h3>
-          <p>15초 참조를 로보티즈의 <strong>Cyclo Lab + Isaac Sim PhysX</strong>에서 읽도록 준비했다. 두 참조의 보정 전후 효과를 같은 BeyondMimic PPO 조건에서 평가할 계획이다. 위 로봇 화면은 목표 자세의 재생이다.</p>
+          <p>15초 참조 두 개를 <strong>Cyclo Lab + Isaac Sim PhysX</strong>용으로 준비했다. GPU에서 변환·초기화를 확인한 뒤, 같은 BeyondMimic PPO 설정에서 비교할 수 있다. 위 로봇 화면은 MuJoCo에서 재생한 목표 자세다.</p>
           <div class="record-links"><a class="quiet" href="assets/chorus15-result.json">추출·검증 데이터</a><a class="quiet" href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/experiment.md#후렴-15초와-isaac-lab">15초 상세 기록</a></div>
         </div>
       </div>

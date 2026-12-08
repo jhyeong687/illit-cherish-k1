@@ -18,9 +18,9 @@
 | 2cm 초과 바닥 관통 | 0프레임 | 0프레임 |
 | 단순 관절 PD · 골반 45cm 미만 첫 시점 | 1.46초 | 1.46초 |
 
-발 이동량은 목표 자세를 적용한 기구학 검사에서 계산했다. 지지 후보 창은 서로 겹칠 수 있다. 비교 영상은 원본의 골반 화면 좌표에 맞춰 K1을 비슷한 정면 구도로 배치했다. 두 로봇 영상은 바닥 높이만 정렬한 참조를 기준으로 만든 동일 카메라 경로를 사용한다. [15초 원본과 보정 참조 재생](assets/chorus15-comparison.mp4) · [바닥 높이 정렬 참조 재생](assets/chorus15-floor-comparison.mp4)
+발 이동량은 목표 자세를 적용한 기구학 검사에서 계산했다. 지지 후보 창은 서로 겹칠 수 있다. 처음 비교 영상에서는 오른쪽 카메라가 매 프레임 골반을 따라가 바닥이 흔들려 보였다. 새 영상에서는 왼쪽 ViTPose와 오른쪽 K1의 골반·어깨·발목 좌표를 15초 전체에서 비교해 카메라를 한 번만 맞췄다. 고정 카메라로 A와 B를 모두 렌더링했다. 영상의 **ViTPose 보기**를 켜면 왼쪽 실제 영상에 해당 시점의 원본 2D 관절점을 겹쳐 볼 수 있다. [15초 원본과 보정 참조 재생](assets/chorus15-comparison.mp4) · [바닥 높이 정렬 참조 재생](assets/chorus15-floor-comparison.mp4)
 
-Isaac용 실행 경로는 공식 **Cyclo Lab**, **Isaac Sim 6.2.0 / Isaac Lab 3.0.0**, `physics=isaacsim_physx`, `Cyclo-BeyondMimic-K1-Rev1-Dance1`이다. 비교 조건별 CSV를 Cyclo Lab의 공식 변환기로 학습용 NPZ로 만들고, 같은 설정과 시드로 짧은 초기화 검사를 거쳐 A/B를 학습하도록 준비했다. 이번 페이지에서 재생하는 K1 영상과 아래 수치는 로컬 참조 검사 결과다. RunPod에서의 변환 및 PhysX 정책 학습은 별도 실행 단계다. [로보티즈 학습 가이드](https://docs.robotis.com/docs/systems/aisapiens/reinforcement_learning/cyclo_lab/mimic/) · [15초 검사 데이터](assets/chorus15-result.json)
+Isaac용 실행 경로는 공식 **Cyclo Lab**, **Isaac Sim 6.2.0 / Isaac Lab 3.0.0**, `physics=isaacsim_physx`, `Cyclo-BeyondMimic-K1-Rev1-Dance1`이다. 두 CSV를 로보티즈 변환기로 NPZ로 만들고 각각 두 환경에서 리셋·제로 액션 8스텝을 점검하도록 스크립트를 준비했다. 이 확인에서 PPO 업데이트는 0회다. 페이지의 K1 영상과 수치는 MuJoCo 참조 검사 결과이며, RunPod의 NPZ 변환과 GPU 환경 점검은 대기 중이다. [로보티즈 학습 가이드](https://docs.robotis.com/docs/systems/aisapiens/reinforcement_learning/cyclo_lab/mimic/) · [15초 검사 데이터](assets/chorus15-result.json)
 
 ## 입력 영상과 구간 선택
 
