@@ -90,6 +90,25 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .section-heading h2 { font-size: clamp(2rem, 4.6vw, 4.6rem); line-height: 1.15; letter-spacing: -.075em; font-weight: 800; }
 .section-heading .eyebrow { color: #7c4267; margin-bottom: .72rem; }
 .section-heading > p { line-height: 1.8; color: var(--muted); font-size: 1rem; max-width: 37ch; }
+.overview, .capture, .research { word-break: keep-all; overflow-wrap: anywhere; }
+.overview { background: var(--tint); }
+.experiment-paths, .research-layout {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem clamp(1.1rem, 3vw, 2.5rem);
+}
+.experiment-paths article {
+  display: flex; flex-direction: column; align-items: start;
+  padding: clamp(1.15rem, 2.5vw, 2rem); border: 1px solid var(--line);
+  border-top: 3px solid #a76e99; background: var(--paper);
+}
+.experiment-paths article + article { border-top-color: #7e87ad; }
+.experiment-paths h3 { font-size: clamp(1.5rem, 2.7vw, 2.45rem); letter-spacing: -.06em; }
+.experiment-paths h3 span { font-size: .6em; letter-spacing: -.035em; }
+.experiment-paths p, .research-layout p, .pose-methods p { line-height: 1.75; color: var(--muted); }
+.experiment-paths p strong, .research-layout p strong, .pose-methods p strong { color: var(--ink); }
+.experiment-paths .path-flow { margin: .65rem 0 .85rem; color: var(--wine); font-weight: 700; font-size: .92rem; }
+.experiment-paths .record-links { margin-top: auto; padding-top: 1rem; }
+.experiment-paths a, .research-layout a, .pose-methods a { color: var(--wine); font-weight: 700; font-size: .88rem; }
 .evidence-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
 #frame-status { color: var(--muted); font-size: .85rem; }
 .frames { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -99,6 +118,14 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.55rem, 2vw, 1.45rem); }
 .comparison img { aspect-ratio: 1.25; object-fit: contain; background: #171823; }
 .source-note { margin-top: 1rem; font-size: .88rem; line-height: 1.7; color: var(--muted); }
+.pose-methods {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem clamp(1rem, 3vw, 2.5rem);
+  list-style: none; padding: 0; margin: clamp(1.8rem, 4vw, 3.25rem) 0 0;
+}
+.pose-methods li { border-top: 1px solid #ab8fae; padding-top: .85rem; }
+.pose-methods h3 { font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: -.045em; }
+.pose-methods h3 span { display: block; font-size: .88rem; color: var(--wine); letter-spacing: 0; margin-top: .18rem; }
+.pose-methods p { margin: .62rem 0 .75rem; }
 .replay { background: #1b1922; color: #fff3fa; }
 .replay .eyebrow, .replay .section-heading > p { color: #efbfdc; }
 .replay-layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4.5rem); }
@@ -191,6 +218,14 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .prep { align-self: center; }
 .prep h3 { font-size: 1.3rem; letter-spacing: -.03em; }
 .prep p { line-height: 1.85; margin: .6rem 0 1rem; }
+.research { background: #eae5ef; }
+.research-layout > div { border-top: 1px solid #ab8fae; padding-top: .9rem; }
+.research-layout h3 { font-size: clamp(1.2rem, 2.2vw, 1.7rem); letter-spacing: -.045em; }
+.research-layout p, .research-layout .record-links { margin-top: .75rem; }
+.comparison-plan { display: grid; gap: .35rem; margin-top: .85rem; }
+.comparison-plan > div { display: flex; align-items: baseline; gap: .65rem; padding-block: .2rem; }
+.comparison-plan dt { flex: 0 0 1.5rem; color: var(--wine); font: 600 1rem var(--mono); }
+.comparison-plan dd { font-weight: 700; font-size: .93rem; }
 .decisions { padding: 0; list-style: none; margin-bottom: 1.4rem; border-top: 1px solid var(--line); }
 .decisions li { display: grid; grid-template-columns: minmax(14rem, .58fr) 1fr; gap: .65rem 1rem; border-bottom: 1px solid var(--line); padding: 1.05rem 0; line-height: 1.65; }
 .decisions span { color: var(--muted); }
@@ -211,7 +246,8 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .hero-image img { aspect-ratio: 1.78; }
   .desktop { display: none; }
   .hero-footer { margin-top: 1rem; }
-  .section-heading, .replay-layout, .training-layout, .run-overview, .studio-videos, .attempt-layout { grid-template-columns: 1fr; }
+  .section-heading, .replay-layout, .training-layout, .run-overview, .studio-videos, .attempt-layout,
+  .experiment-paths, .pose-methods, .research-layout { grid-template-columns: 1fr; }
   .section-heading { gap: .75rem; margin-bottom: 1.4rem; }
   .section-heading > p { max-width: none; }
   .comparison img { aspect-ratio: .75; object-fit: contain; }
