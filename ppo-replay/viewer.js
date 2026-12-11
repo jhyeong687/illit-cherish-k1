@@ -214,10 +214,12 @@ pane.addEventListener('toggle',() => {
   }
 });
 function openLinkedReplay() {
-  if (window.location.hash === '#ppo-replay') pane.open = true;
+  if (window.location.hash !== '#ppo-replay') return;
+  pane.open = true;
+  pane.scrollIntoView({block: 'start', behavior: 'instant'});
 }
+openLinkedReplay();
 if (pane.open) selectClip();
-else openLinkedReplay();
 window.addEventListener('hashchange',openLinkedReplay);
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
