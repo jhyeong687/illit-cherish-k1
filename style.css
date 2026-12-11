@@ -330,3 +330,21 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   #ppo-a-final table { font-size: .73rem; }
   #ppo-a-final th, #ppo-a-final td { padding: .45rem .25rem; }
 }
+
+/* Methods and evaluation of the Isaac Lab policy */
+.isaac-notes { max-width: 52rem; }
+.isaac-notes h3 { font-size: 1.3rem; letter-spacing: -.035em; }
+.isaac-notes p { margin-top: .65rem; color: var(--muted); line-height: 1.8; }
+.isaac-notes h3:not(:first-child) { margin-top: 1.6rem; }
+.isaac-notes .record-links { margin-top: .8rem; font-size: .88rem; }
+.study-equation {
+  display: grid;
+  justify-items: start;
+  overflow-x: auto;
+  margin-top: .85rem;
+  padding: .6rem .9rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.study-equation math { font-size: clamp(.85rem, 2.7vw, 1.2rem); }
