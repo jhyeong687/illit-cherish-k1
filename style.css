@@ -19,7 +19,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 button { font: inherit; }
 img, video { display: block; width: 100%; }
 figure, p, h1, h2, h3, dl, dd, ul { margin: 0; }
-section[id], #ppo-replay, #ppo-a-final { scroll-margin-top: 4.5rem; }
+section[id], #ppo-replay, #ppo-a-final, #learning-curve { scroll-margin-top: 4.5rem; }
 .skip { position: absolute; left: .75rem; top: -5rem; padding: .65rem 1rem; z-index: 5; background: var(--paper); }
 .skip:focus { top: .75rem; }
 .mono { font-family: var(--mono); letter-spacing: .045em; }
@@ -284,7 +284,7 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
   .artist-mark { position: absolute; top: .13rem; left: 50%; transform: translateX(-50%); }
   .artist-mark span { width: 68px; }
   .source-nav { grid-column: 2; grid-row: 1; }
-  section[id], #ppo-replay, #ppo-a-final { scroll-margin-top: 6rem; }
+  section[id], #ppo-replay, #ppo-a-final, #learning-curve { scroll-margin-top: 6rem; }
   .hero { grid-template-columns: 1fr; padding-top: 3.6rem; min-height: 0; }
   .hero h1 { font-size: clamp(3.3rem, 12.3vw, 6.5rem); }
   .hero-image { transform: none; margin-top: .9rem; box-shadow: 7px 7px 0 #ac7ca548; }
@@ -305,13 +305,8 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 }
 
 
-/* Final A evaluation */
+/* Final evaluation */
 #ppo-a-final { background: var(--paper); }
-#ppo-a-final table { inline-size: 100%; margin: .75rem 0; border-collapse: collapse; font-size: .87rem; font-variant-numeric: tabular-nums; }
-#ppo-a-final th, #ppo-a-final td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
-#ppo-a-final thead { background: var(--tint); color: var(--wine); }
-#ppo-a-final tbody th { color: var(--wine); }
-#ppo-a-final td { white-space: nowrap; }
 #ppo-a-final .ppo-eval { inline-size: 100%; margin: .5rem 0 .9rem; }
 #ppo-a-final .record-links { margin: .75rem 0; }
 .ppo-final-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
@@ -321,10 +316,6 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 #overview .experiment-paths { grid-template-columns: 1fr; }
 .studio-archive { max-inline-size: 68rem; margin: 1.25rem auto; border: 1px solid var(--line); background: var(--paper); }
 .studio-archive > summary { cursor: pointer; padding: .8rem 1rem; color: var(--muted); font-weight: 700; }
-@media (max-width: 500px) {
-  #ppo-a-final table { font-size: .73rem; }
-  #ppo-a-final th, #ppo-a-final td { padding: .45rem .25rem; }
-}
 
 /* Methods and evaluation of the Isaac Lab policy */
 .isaac-notes { max-inline-size: 44rem; margin-inline: auto; text-align: center; }
@@ -332,6 +323,25 @@ figcaption .mono { font-size: .72rem; color: #f1cee9; }
 .isaac-notes p { margin-top: .55rem; color: var(--muted); line-height: 1.75; }
 .isaac-notes .study-intro { margin-top: 0; }
 .isaac-notes .record-links { justify-content: center; margin-top: 1rem; font-size: .88rem; }
+.policy-flow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+  padding: 0;
+  list-style: none;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--wine);
+}
+.policy-flow li:not(:last-child)::after { content: "→"; margin-inline-start: .65rem; }
+.ppo-steps { padding-inline-start: 1.5rem; text-align: start; color: var(--muted); line-height: 1.7; }
+.ppo-steps li + li { margin-top: .4rem; }
+.checkpoints { margin-top: 1.2rem; overflow-x: auto; }
+.checkpoints table { width: 100%; border-collapse: collapse; font-size: clamp(.76rem, 2.4vw, .91rem); }
+.checkpoints th, .checkpoints td { padding: .45rem .35rem; border-bottom: 1px solid var(--line); }
+.checkpoints thead, .checkpoints tbody tr:last-child { color: var(--wine); font-weight: 700; }
+.checkpoints td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .study-equation {
   display: grid;
   justify-items: center;
