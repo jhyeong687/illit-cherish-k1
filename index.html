@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=isaac-research">
-  <script defer src="site.js?v=isaac-research"></script>
-  <script type="module" src="ppo-replay/viewer.js"></script>
+  <link rel="stylesheet" href="style.css?v=default-replay">
+  <script defer src="site.js?v=default-replay"></script>
+  <script type="module" src="ppo-replay/viewer.js?v=default-replay"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -19,7 +19,7 @@
     <a class="wordmark" href="#main" aria-label="프로젝트 처음으로">CHERISH <span>/</span> K1</a>
     <nav aria-label="프로젝트 메뉴">
       <a href="#overview">학습 방법</a>
-      <a href="#chorus">15초 후렴</a>
+      <a href="#chorus">참조 영상</a>
       <span class="artist-mark" role="img" aria-label="ILLIT"><span aria-hidden="true"></span></span>
       <a href="#ppo-a-final">최종 결과</a>
       <a href="#research">결과 해석</a>
@@ -33,7 +33,7 @@
         <h1 id="title">CHERISH<span>(MY LOVE)</span></h1>
         <p class="hero-body">아일릿의 후렴 안무를 영상에서 읽어<br class="desktop"> 로보티즈 K1의 23개 관절에 옮겼다.</p>
         <div class="hero-actions">
-          <a class="button solid" href="#chorus">후렴 15초 재생</a>
+          <a class="button solid" href="#chorus">참조 영상 보기</a>
           <a class="quiet" href="#overview">학습 방법 보기</a>
         </div>
       </div>
@@ -45,54 +45,29 @@
     </section>
 
     <section id="chorus" class="section chorus" aria-labelledby="chorus-title">
-      <div class="section-heading">
-        <div><p class="mono eyebrow">ILLIT / K1 REV.1</p><h2 id="chorus-title">후렴부터 15초</h2></div>
-        <p>공식 고정캠 <strong>39.5–54.5초</strong>의 ‘Boy, I’ 회전부터 시작한다. 왼쪽 영상의 골반·어깨·발목을 기준으로 오른쪽 K1의 각도와 화면 속 크기를 맞추고, 15초 내내 같은 카메라를 썼다. <a href="https://www.youtube.com/watch?v=bD9aJN48kuE&amp;t=39s">공식 안무에서 보기</a></p>
-      </div>
+      <h2 id="chorus-title">원본과 K1 참조</h2>
       <figure class="chorus-preview">
-        <figcaption><span>왼쪽 · 실제 ILLIT 안무</span><span id="chorus-variant">오른쪽 · K1 학습 참조</span></figcaption>
+        <figcaption><span>원본 안무</span><span>K1 학습 참조</span></figcaption>
         <div class="chorus-media">
-          <video id="chorus-video" controls playsinline preload="metadata" poster="assets/chorus15-floor-poster.webp" aria-label="실제 후렴 안무와 K1 참조 동시 재생">
+          <video id="chorus-video" width="1024" height="512" controls playsinline preload="metadata" poster="assets/chorus15-floor-poster.webp" aria-label="원본 안무와 K1 학습 참조 비교">
             <source src="assets/chorus15-floor-comparison.mp4" type="video/mp4">
           </video>
           <canvas id="chorus-pose" width="512" height="512" aria-hidden="true" hidden></canvas>
         </div>
         <div class="chorus-controls">
-          <label class="overlay-toggle"><input type="checkbox" id="show-chorus-pose">ViTPose 보기</label>
+          <label class="overlay-toggle"><input type="checkbox" id="show-chorus-pose" checked> ViTPose 관절점</label>
         </div>
-        <p id="chorus-error" role="status" hidden>비교 영상을 불러오지 못했다. 페이지를 새로고침해 다시 시도해 주세요.</p>
+        <p id="chorus-error" role="status" hidden>비교 영상을 불러오지 못했습니다.</p>
         <p id="chorus-pose-status" role="status" hidden></p>
       </figure>
-      <div class="chorus-details">
-        <div class="chorus-stills" aria-label="ViTPose로 관절을 추출한 실제 안무 사진 3장">
-          <figure>
-            <img src="assets/chorus15-pose-0.webp" alt="회전이 시작되는 순간의 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
-            <figcaption>0.00초 · 회전 시작</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/chorus15-pose-238.webp" alt="무릎을 굽히는 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
-            <figcaption>7.93초 · 무릎 굽힘</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/chorus15-pose-402.webp" alt="한 발을 들어 올리는 실제 안무와 2D 관절점" loading="lazy" width="352" height="352">
-            <figcaption>13.40초 · 킥</figcaption>
-          </figure>
-        </div>
-        <div>
-          <h3>정책 학습에 쓴 참조</h3>
-          <p>입력 영상에서 ViTPose로 관절점을 찾아 GEM-X로 3D 동작을 추정했다. SOMA Retargeter로 K1 Rev.1의 23개 관절에 옮긴 뒤 바닥 높이를 정렬했다. 오른쪽 영상은 이 참조를 재생한 것이고, 아래 최종 평가 영상은 PhysX에서 학습한 정책을 실행한 결과다.</p>
-          <p>학습 참조는 50 Hz로 샘플링한 749프레임이다.</p>
-        </div>
-      </div>
     </section>
 
     <section id="isaac-training" class="section isaac-training" aria-labelledby="isaac-training-title">
       <div class="section-heading">
-        <div><p class="mono eyebrow">ISAAC SIM / PHYSX</p><h2 id="isaac-training-title">15초 안무 학습</h2></div>
-        <p>바닥 높이를 정렬한 참조 A로 K1을 학습했다. 실제 학습 자세와 최종 정책의 평가 결과를 볼 수 있다.</p>
+        <h2 id="isaac-training-title">Isaac Sim 학습 결과</h2>
       </div>
       <div class="ppo-media">
-        <details class="ppo-archive ppo-replay" id="ppo-replay">
+        <details class="ppo-archive ppo-replay" id="ppo-replay" open>
           <summary>2,048대 학습 장면 다시 보기</summary>
           <div class="ppo-replay-body">
             <label class="ppo-clip-label" for="ppo-clip">학습 구간
@@ -105,8 +80,8 @@
             </label>
             <p class="ppo-replay-status" id="ppo-replay-status" role="status"></p>
             <div class="ppo-replay-controls" role="group" aria-label="저장한 학습 화면 모드">
-              <button type="button" data-ppo-mode="wide" aria-pressed="true">전체 3D</button>
-              <button type="button" data-ppo-mode="close" aria-pressed="false">3D 근접</button>
+              <button type="button" data-ppo-mode="close" aria-pressed="true">3D 근접</button>
+              <button type="button" data-ppo-mode="wide" aria-pressed="false">전체 3D</button>
               <button type="button" data-ppo-mode="joints" aria-pressed="false">전체 관절</button>
               <button type="button" id="ppo-camera-reset" hidden>각도 초기화</button>
               <button type="button" id="ppo-fullscreen">전체 화면</button>
@@ -119,33 +94,33 @@
               <output id="ppo-time-readout" for="ppo-time"></output>
             </div>
             <p id="ppo-camera-help" hidden>드래그로 회전 · 휠로 확대·축소 · 로봇 쪽을 클릭해 중심 이동</p>
-            <p>실제 학습의 몸체 위치에 K1 외형을 맞췄다. 각 관절의 회전은 위치에서 추정했다. <a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/ppo-replay/NOTICE.md">모델과 재생 자료 출처</a></p>
+            <p>기록한 링크 위치에서 관절 회전을 추정했다. <a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/ppo-replay/NOTICE.md">모델·재생 자료 출처</a></p>
           </div>
         </details>
         <figure class="ppo-preview ppo-wide">
-          <video controls playsinline preload="none" poster="assets/ppo-a-k1-wide.webp" aria-label="실제 Isaac Sim 학습 자세로 배치한 K1 모델 2,048대의 사선 영상">
+          <video width="1536" height="1008" controls playsinline preload="none" poster="assets/ppo-a-k1-wide.webp" aria-label="실제 Isaac Sim 학습 자세로 배치한 K1 모델 2,048대의 사선 영상">
             <source src="assets/ppo-a-k1-wide.mp4" type="video/mp4">
           </video>
-          <figcaption>2,048대 전체 · 조건 A의 초기 학습을 낮은 사선에서 본 15초 기록</figcaption>
+          <figcaption>조건 A 초기 학습 · K1 2,048대</figcaption>
         </figure>
         <div class="ppo-pair">
           <figure class="ppo-preview">
-            <video controls playsinline preload="none" poster="assets/ppo-a-k1-close.webp" aria-label="병렬 학습 중인 앞줄 K1 로봇의 3D 근접 영상">
+            <video width="1536" height="1008" controls playsinline preload="none" poster="assets/ppo-a-k1-close.webp" aria-label="병렬 학습 중인 앞줄 K1 로봇의 3D 근접 영상">
               <source src="assets/ppo-a-k1-close.mp4" type="video/mp4">
             </video>
-            <figcaption>앞줄 근접 · 전체 영상과 같은 시각의 몸체 좌표에 K1 Rev.1 외형을 맞춰 재생</figcaption>
+            <figcaption>같은 학습 구간 · 앞줄 근접</figcaption>
           </figure>
           <figure class="ppo-preview">
-            <video controls playsinline preload="none" poster="assets/ppo-a-isaac-nine.webp" aria-label="Isaac Sim의 고정 카메라로 녹화한 K1 아홉 대의 실제 초기 학습 자세">
+            <video width="1280" height="768" controls playsinline preload="none" poster="assets/ppo-a-isaac-nine.webp" aria-label="Isaac Sim의 고정 카메라로 녹화한 K1 아홉 대의 실제 초기 학습 자세">
               <source src="assets/ppo-a-isaac-nine.mp4" type="video/mp4">
             </video>
-            <figcaption>K1 9대 · 저장한 23관절과 몸통 자세를 Isaac Sim에서 렌더링</figcaption>
+            <figcaption>Isaac Sim 재생 · K1 9대</figcaption>
           </figure>
         </div>
         <details class="ppo-archive">
           <summary>전체 관절 영상과 원본 캡처</summary>
           <figure class="ppo-preview">
-            <video controls playsinline preload="none" poster="assets/ppo-a-joints.webp" aria-label="2,048개 학습 환경의 몸체 좌표 영상">
+            <video width="1536" height="920" controls playsinline preload="none" poster="assets/ppo-a-joints.webp" aria-label="2,048개 학습 환경의 몸체 좌표 영상">
               <source src="assets/ppo-a-joints.mp4" type="video/mp4">
             </video>
             <figcaption>2,048대의 몸체 좌표 · 25fps로 기록한 초기 학습 구간</figcaption>
@@ -156,28 +131,28 @@
         <details class="ppo-archive">
           <summary>중간 정책 평가 · 조건 A</summary>
           <figure class="ppo-preview ppo-eval">
-            <video controls playsinline preload="none" poster="assets/ppo-a-500-evaluation.webp" aria-label="실제 안무와 조건 A 중간 PPO 정책의 완주 시행 비교">
+            <video width="1536" height="504" controls playsinline preload="none" poster="assets/ppo-a-500-evaluation.webp" aria-label="실제 안무와 조건 A 중간 PPO 정책의 완주 시행 비교">
               <source src="assets/ppo-a-500-evaluation.mp4" type="video/mp4">
             </video>
-            <figcaption>왼쪽 · 실제 안무 / 오른쪽 · PhysX 평가의 첫 번째 완주 시도를 K1 모델로 재생</figcaption>
+            <figcaption>왼쪽 · 원본 안무 / 오른쪽 · 중간 정책</figcaption>
           </figure>
           <p>32번 중 <code>model_500</code>은 26번, <code>model_2000</code>은 32번이 종료 조건 없이 14.96초에 도달했다. 영상은 <code>model_500</code>의 평가 시행이다. <a href="assets/cherish-k1-ppo-interim.pdf">중간 보고서 PDF</a></p>
         </details>
 
         <details class="ppo-archive" id="ppo-a-final" open>
-          <summary>조건 A 최종 평가 · 5,000회 학습 완료</summary>
+          <summary>조건 A 최종 평가</summary>
           <div class="ppo-replay-body">
             <div class="ppo-final-metrics">
               <div><strong>31/32</strong><span>14.96초 완주</span></div>
               <div><strong>5,000</strong><span>PPO 업데이트</span></div>
               <div><strong>2,048</strong><span>병렬 학습 환경</span></div>
             </div>
-            <p>학습 시드 42의 최종 정책을 평가 시드 901에서 32회 실행했다. 모든 시행은 초기 상태를 교란한 뒤 참조의 첫 프레임에서 시작했다.</p>
+            <p>학습 시드 42 · 평가 시드 901</p>
             <figure class="ppo-preview ppo-eval">
-              <video controls playsinline preload="none" poster="assets/ppo-final-a.webp" aria-label="A 최종 정책 평가와 실제 안무">
+              <video width="1536" height="504" controls playsinline preload="none" poster="assets/ppo-final-a.webp" aria-label="A 최종 정책 평가와 실제 안무">
                 <source src="assets/ppo-final-a.mp4" type="video/mp4">
               </video>
-              <figcaption>첫 완주 시행 0. 왼쪽 실제 안무, 오른쪽 PhysX 평가의 K1.</figcaption>
+              <figcaption>왼쪽 · 원본 안무 / 오른쪽 · 최종 정책</figcaption>
             </figure>
             <div style="overflow-x:auto"><table>
               <thead><tr><th>조건</th><th>완주</th><th>킥까지 도달</th><th>킥 구간 오른쪽 발목 이동</th><th>관절 오차</th></tr></thead>
@@ -188,51 +163,77 @@
           </div>
         </details>
           </div>
-      <p class="ppo-note">15초 참조 A를 사용해 2,048개 병렬 환경에서 PPO 업데이트 5,000회를 진행했다.</p>
     </section>
 
     <section id="overview" class="section overview" aria-labelledby="overview-title">
-      <div class="section-heading">
-        <div><h2 id="overview-title">Isaac Lab 학습 방법</h2></div>
-        <p>ROBOTIS K1 Rev.1의 23개 관절이 15초 참조 모션을 추종하도록 PhysX에서 학습했다.</p>
-      </div>
+      <h2 id="overview-title">Isaac Lab 학습 방법</h2>
       <div class="isaac-notes">
-        <h3>참조 모션 추종</h3>
-        <p>정책은 참조 모션과 현재 몸통·관절 상태를 관측하고 23개 관절의 위치 명령을 낸다. 관절별 스케일 <i>s</i>와 로봇의 기본 자세 <i>q</i><sub>0</sub>를 써서 정책 출력 <i>a</i><sub>t</sub>를 관절 목표로 변환한다. 정책은 50 Hz로 목표를 갱신하고, PhysX는 목표 하나당 네 번의 물리 스텝을 계산한다.</p>
+        <p class="study-intro">ViTPose와 GEM-X로 안무의 3D 자세를 추정하고, SOMA로 K1의 23개 관절에 옮겨 학습 참조를 만들었다.</p>
+
+        <h3>관절 위치 제어</h3>
+        <p>정책 출력에 관절별 스케일을 곱해 기본 자세에 더한다. 정책은 50 Hz, PhysX는 200 Hz로 동작한다.</p>
         <div class="study-equation">
           <math display="block">
-            <mrow><msubsup><mi mathvariant="bold">q</mi><mi>t</mi><mtext>cmd</mtext></msubsup><mo>=</mo><msub><mi mathvariant="bold">q</mi><mn>0</mn></msub><mo>+</mo><mi mathvariant="bold">s</mi><mo>⊙</mo><msub><mi mathvariant="bold">a</mi><mi>t</mi></msub></mrow>
+            <mrow>
+              <msubsup><mi>𝐪</mi><mi>t</mi><mtext>cmd</mtext></msubsup>
+              <mo>=</mo><msub><mi>𝐪</mi><mn>0</mn></msub>
+              <mo>+</mo><mi>𝐬</mi><mo>⊙</mo><msub><mi>𝐚</mi><mi>t</mi></msub>
+            </mrow>
           </math>
         </div>
-        <h3>PPO 정책 업데이트</h3>
-        <p>BeyondMimic 프리셋의 보상은 몸통과 링크 위치·회전·속도의 추종을 평가하고, 급격한 명령 변화와 관절 한계 위반에 비용을 준다. 한 PPO 업데이트마다 병렬 환경 2,048개에서 24스텝씩 수집했다. 클리핑 폭 <i>ε</i>는 0.2다.</p>
+
+        <h3>PPO 업데이트</h3>
+        <p>병렬 환경 2,048개에서 매 업데이트마다 24스텝씩 수집했다. 아래에서 <i>r</i><sub>t</sub>는 새 정책과 이전 정책의 확률 비율, <i>Â</i><sub>t</sub>는 추정 어드밴티지다.</p>
         <div class="study-equation">
           <math display="block">
-            <mrow><msub><mi>L</mi><mtext>clip</mtext></msub><mo>=</mo><mi>𝔼</mi><mo>[</mo><mi>min</mi><mo>(</mo><mi>r</mi><mi>Â</mi><mo>,</mo><mi>clip</mi><mo>(</mo><mi>r</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo>,</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo>)</mo><mi>Â</mi><mo>)</mo><mo>]</mo></mrow>
+            <mrow>
+              <msub><mi>L</mi><mtext>clip</mtext></msub>
+              <mo>=</mo><msub><mi>𝔼</mi><mi>t</mi></msub><mo>[</mo>
+              <mi mathvariant="normal">min</mi><mo>(</mo>
+              <msub><mi>r</mi><mi>t</mi></msub><msub><mover accent="true"><mi>A</mi><mo>^</mo></mover><mi>t</mi></msub>
+              <mo>,</mo>
+              <msub><mover accent="true"><mi>r</mi><mo>¯</mo></mover><mi>t</mi></msub>
+              <msub><mover accent="true"><mi>A</mi><mo>^</mo></mover><mi>t</mi></msub>
+              <mo>)</mo><mo>]</mo>
+            </mrow>
+          </math>
+          <math display="block">
+            <mrow>
+              <msub><mover accent="true"><mi>r</mi><mo>¯</mo></mover><mi>t</mi></msub>
+              <mo>=</mo><mi mathvariant="normal">clip</mi><mo>(</mo><msub><mi>r</mi><mi>t</mi></msub>
+              <mo>,</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo>,</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo>)</mo>
+              <mspace width="0.75em"/><mi>ε</mi><mo>=</mo><mn>0.2</mn>
+            </mrow>
           </math>
         </div>
-        <p><i>r</i>은 같은 상태와 행동에 대한 새 정책과 이전 정책의 확률 밀도 비율이고, <i>Â</i>는 추정 어드밴티지다. 이 목적함수는 유리한 방향으로 확률 비율을 과하게 바꾸는 데 따른 이득을 제한한다.</p>
         <div class="record-links"><a href="https://arxiv.org/abs/2508.08241">BeyondMimic</a><a href="https://arxiv.org/abs/1707.06347">PPO</a></div>
       </div>
     </section>
 
     <section id="research" class="section research" aria-labelledby="research-title">
-      <div class="section-heading">
-        <div><h2 id="research-title">최종 정책 평가 해석</h2></div>
-        <p>5,000번 업데이트한 <code>model_4999.pt</code>를 별도 평가했다. 32회 중 31회가 14.96초를 완주했다.</p>
-      </div>
+      <h2 id="research-title">최종 정책 평가</h2>
       <div class="isaac-notes">
-        <h3>완주와 관절 오차</h3>
-        <p>초기 상태를 교란한 뒤 참조의 첫 프레임에서 시작했다. 평가 중 관측 노이즈와 밀기 외란은 껐다. 50 Hz 참조의 첫 프레임에서 초기화해 748스텝을 끝까지 진행하면 완주로 셌다. 관절 오차는 시행 <i>i</i>에서 종료 전까지 기록된 <i>T</i><sub>i</sub>스텝에 대해 23관절의 절대 오차를 평균했다.</p>
+        <p class="study-intro">참조의 첫 프레임에서 시작해 748스텝 동안 종료 조건에 걸리지 않으면 완주다. 최종 정책은 <strong>32회 중 31회</strong>가 14.96초를 완주했다.</p>
+
+        <h3>관절 추종 오차</h3>
+        <p>시행 <i>i</i>에서 종료 전까지 기록한 <i>T</i><sub>i</sub>스텝의 23관절 평균 절대 오차를 구했다.</p>
         <div class="study-equation">
           <math display="block">
-            <mrow><msub><mi mathvariant="normal">MAE</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>23</mn><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>23</mn></munderover><mo>|</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>−</mo><msubsup><mi>q</mi><mrow><mi>t</mi><mo>,</mo><mi>j</mi></mrow><mtext>ref</mtext></msubsup><mo>|</mo></mrow>
+            <mrow>
+              <msub><mi mathvariant="normal">MAE</mi><mi>i</mi></msub>
+              <mo>=</mo><mfrac><mn>1</mn><mrow><mn>23</mn><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac>
+              <munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>i</mi></msub></munderover>
+              <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>23</mn></munderover>
+              <mo>|</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>,</mo><mi>j</mi></mrow></msub>
+              <mo>−</mo><msubsup><mi>q</mi><mrow><mi>t</mi><mo>,</mo><mi>j</mi></mrow><mtext>ref</mtext></msubsup><mo>|</mo>
+            </mrow>
           </math>
         </div>
-        <p>32회 관절 오차의 중앙값은 <code>model_2000</code>의 0.159 rad에서 최종 모델의 0.140 rad로 줄었다. 같은 평가에서 완주는 각각 32/32회와 31/32회였다. 관절 오차는 각 시행에서 참조 자세를 얼마나 가깝게 따라갔는지, 완주율은 동작 전체를 끝냈는지를 보여준다.</p>
-        <h3>킥 구간의 지지 발 움직임</h3>
-        <p>킥 구간 13.12–13.32초를 끝까지 지난 31회에서 오른쪽 발목의 수평 위치를 기록했다. 시행마다 구간 시작점에서 가장 멀리 벗어난 거리를 구했고, 그 중앙값은 <strong>1.46 cm</strong>였다. 두 지표와 완주율은 학습 시드 하나와 평가 시드 하나에서 얻은 시뮬레이션 결과다.</p>
-        <div class="record-links"><a href="assets/cherish-k1-ppo-a-final.pdf">최종 보고서 PDF</a><a href="assets/ppo-a-final-results.json">평가 수치 JSON</a></div>
+        <p>관절 오차 중앙값은 2,000회 체크포인트에서 0.159 rad, 최종 체크포인트에서 <strong>0.140 rad</strong>였다. 완주는 각각 32/32회와 31/32회였다.</p>
+
+        <h3>킥 구간의 지지 발</h3>
+        <p>킥을 끝까지 지난 31회에서 오른쪽 발목의 시작점 대비 최대 수평 이동량은 중앙값 <strong>1.46 cm</strong>였다. 학습과 평가는 각각 단일 시드를 사용했다.</p>
+        <div class="record-links"><a href="assets/cherish-k1-ppo-a-final.pdf">실험 보고서</a><a href="assets/ppo-a-final-results.json">평가 데이터</a></div>
       </div>
     </section>
   </main>

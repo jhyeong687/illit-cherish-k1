@@ -50,7 +50,7 @@ function mountChorusComparison() {
   let scheduled = null;
 
   function syncPose(time = video.currentTime) {
-    canvas.hidden = !toggle.checked || !config || !!video.error;
+    canvas.hidden = !toggle.checked || !config || video.seeking || !!video.error;
     if (!canvas.hidden) paint(config, time);
   }
 
@@ -71,16 +71,15 @@ function mountChorusComparison() {
     scheduled = null;
   }
 
-  toggle.addEventListener("change", async () => {
+  async function updatePose() {
     if (!toggle.checked) {
       status.hidden = true;
       cancelPose();
       syncPose();
       return;
     }
+    status.hidden = true;
     if (!config) {
-      status.textContent = "ViTPose 관절점 불러오는 중…";
-      status.hidden = false;
       poseRequest ??= fetch("assets/chorus15-pose.json").then(response => {
         if (!response.ok) throw new Error("Pose data unavailable");
         return response.json();
@@ -91,20 +90,21 @@ function mountChorusComparison() {
         poseRequest = null;
         if (toggle.checked) {
           toggle.checked = false;
-          status.textContent = "ViTPose 관절점을 불러오지 못했어요. 다시 체크해 주세요.";
+          status.textContent = "ViTPose를 불러오지 못했습니다.";
+          status.hidden = false;
         }
         return;
       }
     }
-    status.hidden = true;
     syncPose();
     schedulePose();
-  });
+  }
 
-  for (const event of ["loadeddata", "seeked", "pause", "ended"]) {
+  toggle.addEventListener("change", updatePose);
+  for (const event of ["loadeddata", "seeking", "seeked", "pause", "ended"]) {
     video.addEventListener(event, () => {
       if (video.paused || video.ended) cancelPose();
-      if (!video.seeking) syncPose();
+      syncPose();
     });
   }
   video.addEventListener("play", schedulePose);
@@ -113,6 +113,7 @@ function mountChorusComparison() {
     cancelPose();
     syncPose();
   });
+  updatePose();
 }
 
 mountChorusComparison();

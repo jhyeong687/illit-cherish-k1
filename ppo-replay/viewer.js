@@ -25,8 +25,11 @@ let stage;
 let stageTask;
 let activeFrame = 0;
 let firstFrameTime = null;
-let mode = 'wide';
+let mode = viewButtons.find(button => button.getAttribute('aria-pressed') === 'true').dataset.ppoMode;
 let playing = false;
+let autoplayPending = true;
+let loading = false;
+let visible = true;
 let redraw = true;
 let requestIndex = 0;
 
@@ -84,7 +87,7 @@ function joints(positions) {
   poseContext.stroke();
 }
 
-async function loadStage() {
+async function loadStage(count) {
   if (stage) return stage;
   stageTask ??= Promise.all([
     import('./stage3d.js'),
@@ -92,7 +95,7 @@ async function loadStage() {
       if (!response.ok) throw new Error('K1 asset unavailable');
       return response.json();
     }),
-  ]).then(([{createStage},asset]) => createStage(robotCanvas,clip.count,asset));
+  ]).then(([{createStage},asset]) => createStage(robotCanvas,count,asset));
   stage = await stageTask;
   return stage;
 }
@@ -102,6 +105,13 @@ function setPlaying(value) {
   firstFrameTime = value ? performance.now() - 1000 * activeFrame / clip.fps : null;
   playButton.textContent = value ? '일시정지' : '재생';
   playButton.setAttribute('aria-pressed',String(value));
+}
+
+function startInitialPlayback() {
+  if (autoplayPending && pane.open && !loading && clip) {
+    autoplayPending = false;
+    setPlaying(true);
+  }
 }
 
 async function selectMode(next) {
@@ -116,7 +126,7 @@ async function selectMode(next) {
   resetButton.hidden = find('#ppo-camera-help').hidden = mode !== 'close';
   if (clip && mode !== 'joints' && !stage) {
     try {
-      await loadStage();
+      await loadStage(clip.count);
     } catch (error) {
       console.warn(error);
       viewButtons.filter(button => button.dataset.ppoMode !== 'joints').forEach(button => { button.disabled = true; });
@@ -131,6 +141,7 @@ async function selectClip() {
   const request = ++requestIndex;
   const selected = clipList.selectedOptions[0];
   setPlaying(false);
+  loading = true;
   clip = undefined;
   playButton.disabled = timeSlider.disabled = true;
   status.textContent = '저장한 학습 자세를 불러오는 중…';
@@ -141,19 +152,25 @@ async function selectClip() {
     activeFrame = 0;
     timeSlider.max = capture.frames - 1;
     timeSlider.value = 0;
-    playButton.disabled = timeSlider.disabled = false;
-    status.textContent = selected.textContent + ' · Isaac Sim에서 기록한 K1 2,048대';
+    status.textContent = '';
     await selectMode(mode);
+    if (request !== requestIndex) return;
+    playButton.disabled = timeSlider.disabled = false;
     redraw = true;
   } catch (error) {
     if (request !== requestIndex) return;
     console.warn(error);
     status.textContent = '학습 기록을 불러오지 못했습니다. 같은 구간은 아래 영상에서 볼 수 있습니다.';
+  } finally {
+    if (request === requestIndex) {
+      loading = false;
+      startInitialPlayback();
+    }
   }
 }
 
 function render(time) {
-  if (pane.open && clip) {
+  if (visible && pane.open && clip) {
     const frame = playing ? Math.floor(Math.max(0,time-firstFrameTime)*clip.fps/1000) % clip.frames : activeFrame;
     if (redraw || frame !== activeFrame) {
       redraw = false;
@@ -190,8 +207,11 @@ fullButton.addEventListener('click',() => {
 bindCameraControls(robotCanvas, () => stage, () => mode === 'close' && stage, () => { redraw = true; });
 pane.addEventListener('toggle',() => {
   if (!pane.open) setPlaying(false);
-  else if (!clip) selectClip();
-  else redraw = true;
+  else if (!clip && !loading) selectClip();
+  else {
+    redraw = true;
+    startInitialPlayback();
+  }
 });
 function openLinkedReplay() {
   if (window.location.hash === '#ppo-replay') pane.open = true;
@@ -199,4 +219,9 @@ function openLinkedReplay() {
 if (pane.open) selectClip();
 else openLinkedReplay();
 window.addEventListener('hashchange',openLinkedReplay);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  }).observe(pane);
+}
 requestAnimationFrame(render);
