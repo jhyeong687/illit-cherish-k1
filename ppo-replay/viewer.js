@@ -29,7 +29,7 @@ let mode = viewButtons.find(button => button.getAttribute('aria-pressed') === 't
 let playing = false;
 let autoplayPending = true;
 let loading = false;
-let visible = true;
+let visible = !('IntersectionObserver' in window);
 let redraw = true;
 let requestIndex = 0;
 
@@ -108,7 +108,7 @@ function setPlaying(value) {
 }
 
 function startInitialPlayback() {
-  if (autoplayPending && pane.open && !loading && clip) {
+  if (autoplayPending && !loading && clip) {
     autoplayPending = false;
     setPlaying(true);
   }
@@ -160,7 +160,7 @@ async function selectClip() {
   } catch (error) {
     if (request !== requestIndex) return;
     console.warn(error);
-    status.textContent = '학습 기록을 불러오지 못했습니다. 같은 구간은 아래 영상에서 볼 수 있습니다.';
+    status.textContent = '학습 기록을 불러오지 못했습니다. 아래에서 초기 학습 영상을 볼 수 있습니다.';
   } finally {
     if (request === requestIndex) {
       loading = false;
@@ -170,7 +170,7 @@ async function selectClip() {
 }
 
 function render(time) {
-  if (visible && pane.open && clip) {
+  if (visible && clip) {
     const frame = playing ? Math.floor(Math.max(0,time-firstFrameTime)*clip.fps/1000) % clip.frames : activeFrame;
     if (redraw || frame !== activeFrame) {
       redraw = false;
@@ -200,30 +200,19 @@ resetButton.addEventListener('click',() => {
   stage?.reset();
   redraw = true;
 });
+if (!document.fullscreenEnabled) fullButton.hidden = true;
 fullButton.addEventListener('click',() => {
   const canvas = mode === 'joints' ? poseCanvas : robotCanvas;
   if (!canvas.hidden) canvas.requestFullscreen?.().catch(console.warn);
 });
 bindCameraControls(robotCanvas, () => stage, () => mode === 'close' && stage, () => { redraw = true; });
-pane.addEventListener('toggle',() => {
-  if (!pane.open) setPlaying(false);
-  else if (!clip && !loading) selectClip();
-  else {
-    redraw = true;
-    startInitialPlayback();
-  }
-});
-function openLinkedReplay() {
-  if (window.location.hash !== '#ppo-replay') return;
-  pane.open = true;
-  pane.scrollIntoView({block: 'start', behavior: 'instant'});
-}
-openLinkedReplay();
-if (pane.open) selectClip();
-window.addEventListener('hashchange',openLinkedReplay);
+// Load the large capture only when its section approaches the viewport.
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-  }).observe(pane);
+    if (visible && !clip && !loading) selectClip();
+  }, {rootMargin:'220px 0px'}).observe(pane);
+} else {
+  selectClip();
 }
 requestAnimationFrame(render);

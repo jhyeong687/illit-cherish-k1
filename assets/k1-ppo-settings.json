@@ -1,0 +1,178 @@
+{
+  "environment": "ROBOTIS Cyclo Lab ab57a0a1c / BeyondMimic K1 Rev.1, Isaac Lab + PhysX",
+  "source": "Selected values from the run logs, env.yaml, agent.yaml and sim2real.yaml",
+  "training": {
+    "seed": 42,
+    "parallel_envs": 2048,
+    "updates": 5000,
+    "steps_per_env": 24,
+    "max_episode_seconds": 30.0,
+    "physics_dt": 0.005,
+    "decimation": 4,
+    "control_dt": 0.02,
+    "clip_actions": 10.0,
+    "push_interval_seconds": [
+      1.0,
+      3.0
+    ],
+    "observation_noise": true
+  },
+  "algorithm": {
+    "class_name": "PPO",
+    "num_learning_epochs": 5,
+    "num_mini_batches": 4,
+    "learning_rate": 0.001,
+    "schedule": "adaptive",
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip_param": 0.2,
+    "entropy_coef": 0.005,
+    "desired_kl": 0.01,
+    "optimizer": "adam"
+  },
+  "actor": {
+    "layers": [
+      124,
+      512,
+      256,
+      128,
+      23
+    ],
+    "activation": "elu",
+    "distribution": "GaussianDistribution",
+    "observations": {
+      "motion_command": 46,
+      "motion_anchor_ori_b": 6,
+      "base_ang_vel": 3,
+      "joint_pos_rel": 23,
+      "joint_vel_rel": 23,
+      "last_action": 23
+    }
+  },
+  "critic": {
+    "layers": [
+      256,
+      512,
+      256,
+      128,
+      1
+    ],
+    "activation": "elu"
+  },
+  "actions": {
+    "joints": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint"
+    ],
+    "scale": [
+      0.31674936343787685,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.31674936343787685,
+      0.31674936343787685,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.5299864397817197,
+      0.5299864397817197
+    ],
+    "offset_rad": [
+      -0.3,
+      -0.3,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.0,
+      0.2,
+      -0.2,
+      0.63,
+      0.63,
+      0.0,
+      0.0,
+      -0.33,
+      -0.33,
+      0.6,
+      0.6,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "tracked_links": [
+    "pelvis",
+    "left_hip_roll_link",
+    "left_knee_link",
+    "left_ankle_roll_link",
+    "right_hip_roll_link",
+    "right_knee_link",
+    "right_ankle_roll_link",
+    "torso_link",
+    "left_shoulder_roll_link",
+    "left_elbow_link",
+    "left_wrist_roll_rubber_hand",
+    "right_shoulder_roll_link",
+    "right_elbow_link",
+    "right_wrist_roll_rubber_hand"
+  ],
+  "reward_weights": {
+    "reference_anchor_position": 0.5,
+    "reference_anchor_orientation": 0.5,
+    "reference_body_position": 1.0,
+    "reference_body_orientation": 1.0,
+    "reference_body_linear_velocity": 1.0,
+    "reference_body_angular_velocity": 1.0,
+    "joint_acc": -2.5e-07,
+    "joint_torque": -1e-05,
+    "action_rate_l2": -0.1,
+    "joint_limit": -10.0,
+    "undesired_contacts": -0.1
+  },
+  "end_body_pos": {
+    "command_name": "reference_trajectory",
+    "threshold": 0.25,
+    "body_names": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link",
+      "left_wrist_roll_rubber_hand",
+      "right_wrist_roll_rubber_hand"
+    ]
+  }
+}

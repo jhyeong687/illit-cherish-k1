@@ -42,3 +42,12 @@ ILLIT 〈Cherish (My Love)〉 고정캠의 15초 후렴에서 한 사람을 추�
 [최종 연구 보고서](assets/cherish-k1-ppo-report.pdf) · [중간 체크포인트 평가](assets/cherish-k1-ppo-interim.pdf) · [평가 수치 JSON](assets/k1-ppo-evaluation.json) · [최종 정책 영상](https://jhyeong687.github.io/illit-cherish-k1/#ppo-a-final)
 
 [원본 안무](https://www.youtube.com/watch?v=bD9aJN48kuE) · [ROBOTIS Cyclo Lab](https://docs.robotis.com/docs/systems/aisapiens/reinforcement_learning/cyclo_lab/mimic/) · [BeyondMimic](https://arxiv.org/abs/2508.08241) · [PPO](https://arxiv.org/abs/1707.06347)
+
+## 최종 정책의 추가 분석
+
+기존 학습의 평가 기록에서 동작별 차이를 다시 계산했다. 추가 학습은 진행하지 않았다.
+
+- 다섯 번째 시행에서 3.68초에 손 또는 발목의 높이 오차에 대한 종료 조건이 발생했다. 리셋 전 마지막 시점인 3.66초에 골반 높이는 66.6 cm, 23개 관절의 순간 평균 절대 오차는 0.248 rad였다. 완주 31회의 같은 시각 중앙값은 각각 78.4 cm, 0.158 rad였다. 종료 기록으로는 어느 링크가 먼저 임계값을 넘었는지 알 수 없다.
+- 킥을 차는 쪽의 발목 높이를 보기 위해 13.00~13.60초의 왼쪽 발목 링크 좌표를 순기구학으로 계산했다. 최고 높이는 참조에서 30.9 cm, 완주한 31회의 시행별 최고 높이 중앙값은 8.3 cm였다. 위 표의 오른쪽 지지 발목 수평 이동량과는 측정 대상과 구간이 다르다.
+
+[측정값과 분석 코드](analysis/) · [PPO 학습 설정](assets/k1-ppo-settings.json) · [학습 로그 요약 CSV](assets/k1-learning.csv)
