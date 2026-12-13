@@ -40,7 +40,6 @@ function makePosePainter(canvas) {
 
 function mountChorusComparison() {
   const video = byId("chorus-video");
-  const error = byId("chorus-error");
   const toggle = byId("show-chorus-pose");
   const canvas = byId("chorus-pose");
   const status = byId("chorus-pose-status");
@@ -51,7 +50,7 @@ function mountChorusComparison() {
   let scheduled = null;
 
   function syncPose(time = video.currentTime) {
-    canvas.hidden = !toggle.checked || !config || video.seeking || !!video.error;
+    canvas.hidden = !toggle.checked || !config || video.seeking || video.readyState < 2 || !!video.error;
     if (!canvas.hidden) paint(config, time);
   }
 
@@ -110,10 +109,9 @@ function mountChorusComparison() {
   }
   video.addEventListener("play", schedulePose);
   video.addEventListener("error", () => {
-    error.hidden = false;
     cancelPose();
-    syncPose();
-  });
+    canvas.hidden = true;
+  }, true);
   updatePose();
 }
 
@@ -142,13 +140,17 @@ function mountPlayer(id, name) {
     onStep(current);
   }
 
+  // Loading metadata can finish after a play click. Apply the pending time without pausing.
+  function applySeek() {
+    if (requested === null || video.readyState < 1) return;
+    video.currentTime = (requested - 1) / 50;
+    requested = null;
+  }
+
   function seek(step) {
     video.pause();
     requested = step;
-    if (video.readyState >= 1) {
-      video.currentTime = (step - 1) / 50;
-      requested = null;
-    }
+    applySeek();
     show(step);
   }
 
@@ -189,8 +191,9 @@ function mountPlayer(id, name) {
   video.addEventListener("pause", () => { cancelAnimationFrame(frameHandle); label(); update(); });
   video.addEventListener("seeked", update);
   video.addEventListener("ended", () => show(max));
-  if (video.readyState >= 1) seek(current);
-  else video.addEventListener("loadedmetadata", () => seek(requested), {once:true});
+  show(current);
+  if (video.readyState >= 1) applySeek();
+  else video.addEventListener("loadedmetadata", applySeek, {once:true});
   if (!document.fullscreenEnabled && !video.webkitEnterFullscreen) expand.hidden = true;
   expand.addEventListener("click", async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -204,6 +207,12 @@ function mountPlayer(id, name) {
   });
   video.controls = false;
   controls.hidden = false;
+  function unavailable() {
+    controls.hidden = true;
+    byId(id + "-error").hidden = false;
+  }
+  video.addEventListener("error", unavailable, true);
+  if (video.error || video.networkState === video.NETWORK_NO_SOURCE) unavailable();
   return {
     start,
     observe(fn) { onStep = fn; onStep(current); },
@@ -267,7 +276,7 @@ async function diagnostics() {
   const response = await fetch("assets/k1-diagnostics.json");
   if (!response.ok) throw Error("Missing diagnostics");
   const {kick, early_end:early} = await response.json();
-  const point = chart(byId("kick-chart"), "13.00~13.60초의 왼쪽 발목 높이. 참조는 30.9 cm까지 올라가고 완주 중앙값은 8.3 cm까지 올라간다.",
+  const point = chart(byId("kick-chart"), "13.00~13.60초의 왼쪽 발목 높이. 참조 동작과 완주 31회의 시점별 중앙값을 비교한다.",
     [kick.reference_cm, kick.complete_median_cm], [0, 10, 20, 30, 40],
     [0,10,20,30], ["13.0","13.2","13.4","13.6 s"]);
   comparison.observe(step => point(step >= 650 && step <= 680 ? step - 650 : 18));

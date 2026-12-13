@@ -45,6 +45,10 @@ code { font-family:var(--mono); font-size:.93em }
 .hero h1 { font:400 clamp(3rem,7vw,5.75rem)/.97 var(--display); letter-spacing:-.081em; margin:1.1rem 0 1.3rem }
 .hero h1 span { display:block; margin-top:.65rem; font:700 clamp(1.3rem,2.35vw,1.88rem)/1.3 var(--body); color:var(--pink); letter-spacing:-.045em }
 .hero-body { color:#dedbe8; line-height:1.85; font-size:clamp(1rem,1.24vw,1.09rem); max-width:25.5em; text-wrap:pretty }
+.roles { display:grid; grid-template-columns:max-content 1fr; gap:.22rem 1rem; font-size:.9rem; color:#e2deed; margin-top:1.05rem; text-align:left }
+.roles dt { font-weight:700; color:var(--pink) }
+.roles a { text-decoration-color:#ffffff59 }
+.roles a:hover { color:var(--pink); text-decoration-color:currentColor }
 .hero-actions,.record-links,.jump-links { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.55rem }
 .hero-actions { margin-top:1.65rem; font-weight:700; font-size:.95rem }
 .hero-actions a { min-height:46px; display:inline-flex; align-items:center; text-decoration:none }
@@ -101,13 +105,13 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
 .pair,.observations,.adjustments article { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.75rem,5vw,5rem); align-items:center }
 .inset { margin-block:3.75rem 2rem }
 .note h3 { font-size:clamp(1.5rem,2.5vw,2rem) }
-.note p,.observations p,.method p,.isaac-notes p,.next p,.adjustments article div:last-child p { color:var(--muted); line-height:1.85; margin-top:.8rem }
+.note p,.observations p,.method p,.isaac-notes p,.next p,.adjustments p:not(.measure) { color:var(--muted); line-height:1.85; margin-top:.8rem }
 .note strong { color:var(--ink) }
 .record-links,.jump-links { font-size:.92rem; color:var(--wine); font-weight:700; margin-block:1.15rem 1.65rem }
 .jump-links { margin-bottom:0 }
 .jump-links a:hover,.record-links a:hover,.adjustments a:hover { text-decoration-thickness:2px }
-.plot figcaption,.fine,#learning-curve figcaption { font-size:.86rem; color:var(--muted); line-height:1.7 }
-.plot .legend { display:flex; gap:.6rem 1.2rem; font-size:.84rem; flex-wrap:wrap; margin-top:.75rem }
+.plot figcaption,.knee-figure figcaption,.fine,#learning-curve figcaption { font-size:.86rem; color:var(--muted); line-height:1.7 }
+.plot .legend,.knee-figure .legend { display:flex; gap:.6rem 1.2rem; font-size:.84rem; flex-wrap:wrap; margin-top:.75rem }
 .legend span::before { content:""; display:inline-block; width:1.2rem; border-bottom:3px solid #ae326d; vertical-align:middle; margin-right:.35rem }
 .legend span+span::before { border-color:#405c9e; border-bottom-style:dashed }
 .legend b { font-family:var(--mono); font-weight:600; font-size:.95em }
@@ -133,14 +137,18 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
 .checkpoints tbody tr:last-child { background:#f5e8f1; color:#722a51; font-weight:600 }
 .fine { margin-top:.85rem }
 .next { margin-top:2.45rem }
-.adjustments article { grid-template-columns:1fr 1.45fr; border-top:1px solid #cecad9; padding:1.9rem 0 }
+.adjustments article { grid-template-columns:1fr 1.07fr; border-top:1px solid #cecad9; padding:1.9rem 0 }
 .adjustments article:last-child { border-bottom:1px solid #cecad9 }
 .adjustments h3 { font-size:1.12rem }
 .adjustments .measure { margin-top:.55rem; font:600 clamp(1.6rem,3vw,2.3rem)/1.25 var(--mono); letter-spacing:-.065em; white-space:nowrap }
 .measure span { font-family:var(--body); font-weight:500; color:var(--wine) }
 .measure small { font-size:.55em; color:var(--muted); letter-spacing:-.03em }
-.adjustments article div:last-child p { margin-top:0 }
-.adjustments a { display:inline-block; color:var(--wine); font-weight:700; margin-top:.55rem; font-size:.9rem }
+.adjustments .record-links { margin:.45rem 0 0 }
+.knee-figure .legend { margin:0 0 .3rem; justify-content:center }
+.knee-figure .legend span:last-child::before { border-color:#756f86; border-bottom-style:dotted; border-bottom-width:2px }
+.knee-figure figcaption { margin-top:.5rem }
+.arm-figure div { position:relative }
+.arm-figure div::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:#ffffff45 }
 #motion .record-links { margin-bottom:0 }
 .ppo-preview { margin: 0; background: #24242e; color: #fbf6ff; inline-size: 100%; }
 .ppo-preview video { height: auto; background: #19283b; }
@@ -195,6 +203,7 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
   .wrap { width:91% }
   .hero-grid { grid-template-columns:45% 55% }
   .hero-body { font-size:.98rem }
+  .roles { font-size:.82rem; column-gap:.75rem }
   .hero-actions { font-size:.88rem; gap:1.1rem }
   .topbar .wrap { gap:1.6rem }
   .failure-pair { grid-template-columns:1fr 1fr }
@@ -212,6 +221,7 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
   .hero h1 { font-size:clamp(3.55rem,12.8vw,5.4rem); margin:.85rem 0 1rem }
   .hero h1 span { font-size:clamp(1.28rem,4.9vw,1.7rem) }
   .hero { padding-top:2.3rem; padding-bottom:1.55rem }
+  .roles { width:fit-content; margin:1rem auto 0 }
   .hero-body { margin:auto; max-width:31rem; text-wrap:balance }
   .hero-actions { justify-content:center; margin-top:1.2rem; gap:1.4rem }
   .hero-image { margin:1.25rem auto 0; width:min(104%,480px); justify-self:center }
@@ -224,7 +234,8 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
   .observations { margin-top:1.75rem }
   .plot { width:100%; max-width:550px; justify-self:center }
   .stage-note { flex-direction:column; font-size:.8rem }
-  .adjustments article { gap:1.8rem }
+  .adjustments article { grid-template-columns:1fr; gap:1.4rem }
+  .adjustments figure { width:min(100%,490px); justify-self:center }
   .chart text { font-size:13px }
   .checkpoints th,.checkpoints td { padding:.8rem .6rem }
 }
@@ -234,6 +245,7 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
   .byline,.byline span,.byline time { font-size:.8rem }
   .hero-body { font-size:.93rem; line-height:1.76 }
   .hero-image { width:106%; margin-inline:-3% }
+  .roles { font-size:clamp(.72rem,3.4vw,.86rem); column-gap:.64rem }
   .hero-actions { font-size:.86rem }
   .hero-actions a { min-height:42px }
   .button { padding:.65rem .9rem }
@@ -241,16 +253,15 @@ h4 span { color:var(--muted); font-size:.83em; font-weight:400 }
   .stats div:nth-child(3) { border-left:none }
   .scope { font-size:.72rem; text-wrap:balance }
   .heading { margin-bottom:1.45rem }
-  .heading p:last-child,.note p,.observations p,.next p,.adjustments article div:last-child p,.method p,.isaac-notes article > p,.ppo-steps { font-size:.94rem }
+  .heading p:last-child,.note p,.observations p,.next p,.adjustments p:not(.measure),.method p,.isaac-notes article > p,.ppo-steps { font-size:.94rem }
   h2 { font-size:clamp(1.55rem,6.3vw,1.9rem) }
   .stage figcaption { font-size:.77rem; padding:.55rem 0 }
-  .transport { gap:.4rem; padding:.25rem .5rem }
+  .transport { flex-wrap:wrap; justify-content:space-between; gap:0 .4rem; padding:.45rem .75rem .2rem }
   .transport .play { min-width:3.5rem }
   .clock { font-size:.7rem; letter-spacing:-.04em }
   .transport button,.transport select { font-size:.76rem }
-  .transport .expand { min-width:22px }
-  .transport input { min-width:32px }
-  .plot .legend { font-size:.77rem; gap:.5rem .8rem }
+  .transport input { flex:1 0 100%; height:26px; order:-1 }
+  .plot .legend,.knee-figure .legend { font-size:.77rem; gap:.5rem .8rem }
   .chart text { font-size:15px }
   .record-links,.jump-links { font-size:.84rem; gap:.55rem 1rem }
   .checkpoints th,.checkpoints td { padding:.7rem .28rem }

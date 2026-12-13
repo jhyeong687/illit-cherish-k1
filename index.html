@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#1d1c29">
   <title>CHERISH / K1 전신 모션 추종 · 이진형</title>
   <meta property="og:title" content="CHERISH / K1 전신 모션 추종 · 이진형">
-  <meta property="og:description" content="안무 영상에서 학습한 K1은 32회 중 31회 완주했다. 킥은 얼마나 정확했을까?">
+  <meta property="og:description" content="안무 영상에서 복원한 동작을 추종하도록 K1을 학습시켰다. 시뮬레이션 32회 중 31회 완주한 K1의 킥은 얼마나 정확했을까?">
   <meta property="og:image" content="https://jhyeong687.github.io/illit-cherish-k1/assets/k1-sequence.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=k1-study-3">
-  <script defer src="site.js?v=k1-study-3"></script>
-  <script type="module" src="ppo-replay/viewer.js?v=k1-study-3"></script>
+  <link rel="stylesheet" href="style.css?v=k1-final-4">
+  <script defer src="site.js?v=k1-final-4"></script>
+  <script type="module" src="ppo-replay/viewer.js?v=k1-final-4"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -36,7 +36,13 @@
           <div class="hero-copy">
             <p class="byline">이진형 <span>개인 프로젝트</span> <time datetime="2026-12">2026.12</time></p>
             <h1 id="title">CHERISH<span>ROBOTIS K1 전신 모션 추종</span></h1>
-            <p class="hero-body">아일릿의 15초 안무를 K1의 23개 관절에 옮기고, 무릎의 각속도와 팔의 간섭을 보정했다. <span class="nowrap">Isaac Lab</span>에서 PPO로 학습한 정책은 시뮬레이션에서 32회 중 31회 완주했다.</p>
+            <p class="hero-body">아일릿의 15초 안무를 K1의 23개 관절에 옮기고 <span class="nowrap">Isaac Lab</span>에서 PPO로 학습했다. 시뮬레이션 32회 중 31회를 완주했지만, 왼발 킥은 목표 높이에 미치지 못했다.</p>
+            <dl class="roles">
+              <dt>직접 구현</dt>
+              <dd><a href="#motion">모션 보정</a> · <a href="#debug">평가 코드</a> · <a href="#failure">실패 분석</a> · <a href="#ppo-replay">3D 재생기</a></dd>
+              <dt>학습 기반</dt>
+              <dd>Cyclo Lab (BeyondMimic) · RSL-RL PPO</dd>
+            </dl>
             <div class="hero-actions">
               <a class="button solid" href="#ppo-a-final" data-play><span aria-hidden="true">▶</span> 동작 비교 보기</a>
               <a class="quiet" href="#overview">PPO 학습 과정 ↓</a>
@@ -91,7 +97,7 @@
         <div id="kick" class="pair inset">
           <div class="note">
             <h3>킥에서 드러난 추종 오차</h3>
-            <p>왼발을 차올리는 13.00~13.60초 구간에서 왼쪽 발목의 최고 높이를 비교했다. 참조 동작은 <strong>30.9&nbsp;cm</strong>까지 올라갔지만, 완주한 31회의 최고 높이 중앙값은 <strong>8.3&nbsp;cm</strong>였다.</p>
+            <p>왼발을 차올리는 13.00~13.60초 구간에서 왼쪽 발목의 최고 높이를 비교했다. 참조 동작에서 왼쪽 발목은 <strong>30.9&nbsp;cm</strong>까지 올라갔지만, 완주한 31회의 최고 높이 중앙값은 <strong>8.3&nbsp;cm</strong>였다.</p>
             <p>참조에서 왼발이 가장 높이 올라가는 13.36초에 영상을 멈춰 보면, K1은 손을 머리 위로 올리면서도 왼발은 바닥 가까이에 둔다.</p>
             <div class="jump-links"><a href="#chorus" data-step="668">13.36초 정지 화면</a><a href="#chorus" data-step="650" data-slow>킥 0.25배속 재생</a></div>
           </div>
@@ -104,7 +110,7 @@
         </div>
         <article class="method">
           <h3>킥 높이 측정 방법</h3>
-          <p>킥 높이는 학습을 마친 후 추가로 분석했다. 시뮬레이션 바닥을 기준으로 왼쪽 발목 링크 원점의 높이를 50&nbsp;Hz로 구했다. 발바닥과 지면 사이의 간격과는 차이가 있다. 같은 방식으로 계산한 오른쪽 발목 좌표와 저장 좌표의 축별 차이는 이 구간에서 0.002&nbsp;mm 미만이었다.</p>
+          <p>저장한 골반 위치와 회전, 23개 관절각으로 MuJoCo에서 순기구학을 계산했다. 0.02초마다 시뮬레이션 바닥에서 왼쪽 발목 링크의 원점까지 높이를 쟀다. 이 값만으로 발바닥이 바닥에 닿았는지는 알 수 없다.</p>
           <div class="record-links"><a href="assets/chorus15-floor-comparison.mp4">고정 시점 참조 영상</a><a href="assets/ppo-final-a.mp4">전체 안무와 최종 정책</a><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/diagnostics.py">분석 코드</a><a href="assets/k1-diagnostics.json">그래프 데이터</a></div>
         </article>
       </div>
@@ -115,19 +121,36 @@
         <div class="heading">
           <p class="eyebrow">02 / RETARGETING</p>
           <h2 id="motion-title">사람의 동작을 K1에 맞게 보정하기</h2>
-          <p>30 fps 영상에서 ViTPose로 77개 관절점을 추적하고, GEM-X로 복원한 3D 자세를 SOMA Retargeter로 K1에 옮겼다. 변환한 동작에서 무릎 속도와 팔의 자기 관통을 점검했다.</p>
+          <p>30&nbsp;fps 영상에서 ViTPose로 관절점 77개를 추적했다. GEM-X로 복원한 3D 자세를 SOMA Retargeter로 K1에 옮기자 무릎이 너무 빠르게 움직이고 손이 머리와 겹쳤다. 학습에 앞서 참조 모션의 두 문제를 보정했다.</p>
         </div>
         <div class="adjustments">
           <article>
-            <div><h3>왼쪽 무릎의 최대 각속도</h3><p class="measure">18.00 <span>→</span> 11.49 <small>rad/s</small></p></div>
-            <div><p>설정한 한계인 11.519&nbsp;rad/s를 넘은 세 구간에서만 무릎 각도를 다시 계산했다. 각 구간의 양 끝을 고정하고 속도 제약 안에서 원래 자세와의 차이를 최소화했다.</p><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/cap_knee_rate.py">최적화 코드</a></div>
+            <div>
+              <h3>왼쪽 무릎의 최대 각속도</h3>
+              <p class="measure">18.00 <span>→</span> 11.49 <small>rad/s</small></p>
+              <p>속도 한계인 <span class="nowrap">11.519&nbsp;rad/s</span>를 넘은 세 구간의 무릎 각도를 다시 계산했다. 각 구간 양 끝의 자세를 고정하고, 속도 제약을 지키면서 원래 관절각과의 차이를 최소화했다.</p>
+              <div class="record-links"><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/cap_knee_rate.py">무릎 보정 코드</a><a href="assets/k1-knee-rate.csv" download>각속도 CSV</a></div>
+            </div>
+            <figure class="knee-figure">
+              <div class="legend"><span>보정 전</span><span>보정 후</span><span>속도 한계</span></div>
+              <img width="468" height="204" src="assets/k1-knee-rate.svg" alt="6.02초에 왼쪽 무릎의 각속도 크기가 18.00에서 11.42 rad/s로 줄었다.">
+              <figcaption>6.02초의 각속도는 18.00에서 <span class="nowrap">11.42&nbsp;rad/s</span>로 줄었다. 보정 후 최댓값 <span class="nowrap">11.49&nbsp;rad/s</span>는 6.88초에 기록됐다.</figcaption>
+            </figure>
           </article>
           <article>
-            <div><h3>자기 관통이 남은 프레임</h3><p class="measure">159 <span>→</span> 0 <small>/ 749</small></p></div>
-            <div><p>MuJoCo에서 로봇 부품이 서로 0.5&nbsp;mm 넘게 겹치는 프레임을 찾았다. 손 주변의 간격을 확보하도록 양팔 관절만 최대 8.74° 조정한 뒤 전체 참조를 다시 검사했다.</p><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/refine_arm_clearance.py">팔 자세 보정 코드</a></div>
+            <div>
+              <h3>로봇 부품끼리 겹친 프레임 수</h3>
+              <p class="measure">159 <span>→</span> 0 <small>/ 749</small></p>
+              <p>MuJoCo에서 부품끼리 0.5&nbsp;mm 넘게 겹친 프레임을 찾았다. 13.40초에 오른손이 머리 안쪽으로 가장 깊게 파고들었다. 양팔의 관절각만 최대 8.74° 조정한 뒤 749프레임을 다시 검사했다.</p>
+              <div class="record-links"><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/refine_arm_clearance.py">팔 자세 보정 코드</a></div>
+            </div>
+            <figure class="stage arm-figure">
+              <figcaption><span>보정 전 · 13.40초</span><span>보정 후 · 13.40초</span></figcaption>
+              <div><img width="1680" height="650" src="assets/k1-arm-pair.webp" loading="lazy" alt="같은 각도에서 본 K1 참조 모션. 머리에 파묻혔던 분홍색 오른손이 보정 후 얼굴 앞으로 이동했다."></div>
+            </figure>
           </article>
         </div>
-        <p class="fine">두 수치는 학습 전 참조 모션의 보정 결과다. 바닥 높이를 맞춘 50&nbsp;Hz, 749프레임의 참조를 학습에 사용했다.</p>
+        <p class="fine">두 수치는 학습 전 참조 모션 전체에서 측정했다. 바닥 높이까지 맞춘 50&nbsp;Hz, 749프레임의 동작을 PPO 학습에 사용했다.</p>
         <div class="record-links"><a href="assets/chorus15-result.json">보정 기록 JSON</a><a href="#chorus">참조 모션 다시 보기</a></div>
       </div>
     </section>
@@ -148,7 +171,7 @@
           </ol>
           <article>
             <h3>관측값 124개에서 관절 목표 23개까지</h3>
-            <p>정책 신경망인 Actor는 참조 관절각과 속도 46개, 목표 몸통 방향 6개, 몸통 각속도 3개, 현재 관절의 상대 각도와 속도 46개, 직전 행동 23개를 입력받는다. 학습 중에는 가우시안 분포에서 행동 23개를 뽑고 각각 −10과 10 사이로 제한했다.</p>
+            <p>Actor에 목표 동작과 현재 상태를 함께 입력했다. 목표는 참조 관절각과 속도 46개, 몸통 방향을 나타내는 값 6개로 표현했다. 여기에 현재 몸통 각속도 3개, 관절의 상대 각도와 속도 46개, 직전 행동 23개를 더했다. 학습 중에는 Actor의 가우시안 분포에서 행동값 <i>u</i>를 23개 뽑았다. 각 값을 −10과 10 사이로 제한한 결과를 관절 제어에 쓸 행동값 <i>a</i>로 정했다.</p>
             <div class="study-equation">
           <math display="block">
             <mrow>
@@ -159,7 +182,7 @@
           </math>
         </div>
 
-            <p>제한한 행동값 <i>a</i>에 관절별 스케일 <i>s</i>를 곱해 기본 각도에 더한다. 예를 들어 K1 왼쪽 무릎의 기본 각도는 0.63&nbsp;rad이고 스케일은 약 0.317이다. 행동값이 0.40이라면 목표 각도는 약 <strong>0.757&nbsp;rad</strong>가 된다. PhysX가 5&nbsp;ms씩 네 번 계산한 결과가 다음 관측으로 돌아온다.</p>
+            <p>행동값 <i>a</i>에 관절별 스케일 <i>s</i>를 곱해 기본 각도에 더한다. 예를 들어 K1 왼쪽 무릎의 기본 각도는 <span class="nowrap">0.63&nbsp;rad</span>이고 스케일은 약 <span class="nowrap">0.317</span>이다. 행동값이 <span class="nowrap">0.40</span>이라면 목표 각도는 약 <strong><span class="nowrap">0.757&nbsp;rad</span></strong>가 된다. PhysX가 5&nbsp;ms씩 네 번 계산한 결과가 다음 관측으로 돌아온다.</p>
           </article>
           <article>
             <h3>어떤 동작에 보상을 줬나</h3>
@@ -211,7 +234,7 @@
           </math>
         </div>
 
-            <p><i>r</i><sub>t</sub>는 같은 관측에서 행동 <i>u</i><sub>t</sub>의 새 정책과 이전 정책 간 확률밀도 비율이다. 예를 들어 어드밴티지 <i>Â</i><sub>t</sub>가 양수라면 이 비율을 1.2에서 1.4로 올려도 위 목적함수에서 얻는 이득은 같다.</p>
+            <p>같은 관측에서 행동 <i>u</i><sub>t</sub>가 나올 확률밀도를 새 정책과 이전 정책에서 각각 구했다. 두 값의 비율이 <i>r</i><sub>t</sub>다. 예를 들어 어드밴티지 <i>Â</i><sub>t</sub>가 양수라면 이 비율을 1.2에서 1.4로 올려도 위 목적함수에서 얻는 이득은 같다.</p>
           </article>
           <article>
             <h3>학습 곡선과 완주 평가를 나눈 이유</h3>
@@ -228,7 +251,7 @@
         <div class="heading">
           <p class="eyebrow">04 / FAILURE ANALYSIS</p>
           <h2 id="failure-title">3.68초에 끝난 다섯 번째 시행</h2>
-          <p>최종 정책을 초기 상태를 달리해 32회 평가했다. 한 번은 K1이 옆으로 기울며 일찍 끝났다. 영상은 같은 고정 카메라에서 본 두 시행이고, 그래프는 조기 종료한 시행과 완주 31회의 중앙값을 비교한다.</p>
+          <p>초기 상태를 바꿔 가며 최종 정책을 32회 평가했다. 다섯 번째 시행에서만 K1이 옆으로 기울며 조기 종료됐다. 영상은 첫 번째와 다섯 번째 시행을 같은 각도에서 보여준다. 그래프는 다섯 번째 시행과 완주 31회의 중앙값을 비교한다.</p>
         </div>
         <div class="pair failure-pair">
           <figure class="stage" id="early">
@@ -243,6 +266,7 @@
             <select aria-label="실패 비교 재생 속도"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1" >1×</option></select>
             <button type="button" class="expand" aria-label="실패 비교 전체 화면" title="전체 화면"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
           </div>
+            <p id="early-error" role="status" hidden>영상을 재생할 수 없습니다. <a href="assets/two-trials.mp4" download>비교 영상 다운로드</a></p>
           </figure>
           <figure class="plot" id="failure-chart">
             <div class="chart-options" role="group" aria-label="실패 분석 지표">
@@ -255,7 +279,7 @@
           </figure>
         </div>
         <div class="observations">
-          <div><h3>종료 직전의 자세</h3><p>3.66초에 골반 높이는 66.6&nbsp;cm로, 완주한 시행의 중앙값보다 11.8&nbsp;cm 낮았다. 이때 23개 관절의 평균 절대 오차도 0.248&nbsp;rad로 완주 중앙값 0.158&nbsp;rad보다 컸다.</p></div>
+          <div><h3>종료 직전의 자세</h3><p>3.66초에 골반 높이는 66.6&nbsp;cm로, 완주한 시행의 중앙값보다 11.8&nbsp;cm 낮았다. 이때 23개 관절의 평균 절대 오차도 <span class="nowrap">0.248&nbsp;rad</span>로 완주 중앙값 <span class="nowrap">0.158&nbsp;rad</span>보다 컸다.</p></div>
           <div><h3>종료 조건과 해석</h3><p>3.68초에 손이나 발목의 높이가 참조와 25&nbsp;cm 넘게 벌어져 시행이 끝났다. 종료 신호(<code>end_body_pos</code>)만으로는 어느 부위가 먼저 벗어났는지 알 수 없다. 종료 스텝에는 초기화된 자세가 저장돼 영상에서 제외했다.</p></div>
         </div>
         <div class="record-links"><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/diagnostics.py">계산 코드</a><a href="analysis/measurements.npz" download>시행별 측정값 NPZ</a><a href="assets/k1-diagnostics.json">그래프 데이터 JSON</a></div>
@@ -267,7 +291,7 @@
         <div class="heading">
           <p class="eyebrow">05 / EVALUATION</p>
           <h2 id="research-title">완주 횟수와 관절 오차는 다르게 변했다</h2>
-          <p>한 번의 학습에서 저장한 세 정책을 같은 조건에서 비교했다. 중간 정책은 32회 모두 완주했고, 최종 정책은 한 번 덜 완주했지만 관절 오차 중앙값이 가장 작았다.</p>
+          <p>한 번의 학습에서 저장한 세 정책을 같은 조건에서 평가했다. 체크포인트 2,000은 32회 모두 완주했다. 최종 정책은 31회 완주했고, 관절 오차 중앙값은 0.159에서 <span class="nowrap">0.140&nbsp;rad</span>로 줄었다.</p>
         </div>
         <div class="checkpoints">
           <table>
@@ -280,13 +304,13 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">오차와 이동량은 시행별 측정값의 중앙값이다. 오른쪽 발목 이동은 킥 중 13.12~13.32초의 수평 변위로, 위에서 본 왼쪽 발목의 높이와 구분한다.</p>
+        <p class="fine">체크포인트 번호는 0부터 시작해 5,000번째 업데이트가 4,999에 해당한다. 관절 오차와 오른쪽 발목의 수평 이동량은 시행별 측정값의 중앙값이다.</p>
         <div class="record-links"><a href="assets/cherish-k1-ppo-report.pdf">연구 보고서 PDF</a><a href="assets/cherish-k1-ppo-interim.pdf">중간 평가 PDF</a><a href="assets/k1-ppo-evaluation.json">평가 수치 JSON</a></div>
         <article class="method">
           <h3>완주 기준과 오차 계산식</h3>
-          <p>참조의 첫 프레임에서 초기 상태를 교란하고 관측 노이즈와 밀기 외란을 끈 뒤, 50&nbsp;Hz로 748스텝을 조기 종료 없이 마치면 완주로 집계했다. 학습 시드 42와 평가 시드 901에서 안무 하나를 시험했다.</p>
+          <p>참조의 첫 프레임부터 초기 자세를 조금씩 바꿔 가며 평가했다. 관측 노이즈와 밀기 외란은 껐다. 50&nbsp;Hz로 748스텝을 조기 종료 없이 마치면 완주로 집계했다. 안무 한 곡의 15초 구간에 학습 시드 42와 평가 시드 901을 사용했다.</p>
 
-        <p>시행 <i>i</i>에서 종료 전까지 기록한 <i>T</i><sub>i</sub>스텝의 23관절 평균 절대 오차를 구했다.</p>
+        <p>시행 <i>i</i>에서 종료 전까지 기록한 <i>T</i><sub>i</sub>스텝에 대해 23개 관절의 평균 절대 오차(MAE)를 구했다.</p>
         <div class="study-equation">
           <math display="block">
             <mrow>
@@ -300,11 +324,11 @@
           </math>
         </div>
 
-          <p>오른쪽 발목은 킥의 측정 구간을 끝까지 지난 시행에서만 구간 시작점 대비 최대 수평 이동량을 구했다. 해당 시행은 체크포인트 순서대로 26회, 32회, 31회다.</p>
+          <p>오른쪽 발목이 킥 구간(13.12~13.32초)에서 시작점으로부터 수평으로 얼마나 멀리 움직였는지 측정했다. 구간 끝까지 진행한 시행별로 최대 이동량을 구했다. 해당 시행은 체크포인트 순서대로 26회, 32회, 31회다.</p>
         </article>
         <article class="method" id="debug">
           <h3>32회 모두 첫 스텝에서 끝났던 평가 오류</h3>
-          <p>체크포인트 500을 처음 평가했을 때 32회 모두 0.02초에 끝났다. 리셋 직후 참조 자세를 로봇에 맞추는 값이 초기화되지 않은 것을 확인했다. 첫 프레임을 유지한 채 정렬 값을 갱신하고 관측을 다시 계산했다.</p>
+          <p>체크포인트 500을 처음 평가했을 때 32회 모두 0.02초에 끝났다. 리셋 직후 로봇과 참조 자세를 정렬하는 값이 초기화되지 않은 것을 확인했다. 첫 프레임에서 정렬 값을 갱신한 뒤 정책에 넣을 관측값을 다시 계산하도록 평가 코드를 고쳤다.</p>
           <p>같은 가중치로 다시 평가하니 26회 완주했다. 첫 실행은 평가 오류로 분리했고, 표에는 수정 후 결과만 담았다.</p>
           <div class="record-links"><a href="https://github.com/jhyeong687/illit-cherish-k1/blob/main/analysis/evaluate_policy.py">평가 코드와 초기화 함수</a></div>
         </article>

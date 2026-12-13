@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 204" width="468" height="204" fill="#575465" font-family="ui-monospace, monospace" font-size="14">
+<title>왼쪽 무릎의 각속도 크기, 5.80초부터 6.20초까지</title>
+<desc>6.02초에 각속도 크기는 보정 전 18.00 rad/s, 보정 후 11.42 rad/s다. 수평 점선은 설정한 한계 11.519 rad/s다.</desc>
+  <path d="M36 166h400" stroke="#d3cfdf"/>
+  <text x="28" y="171" text-anchor="end">0</text>
+  <path d="M36 130h400" stroke="#d3cfdf"/>
+  <text x="28" y="135" text-anchor="end">5</text>
+  <path d="M36 94h400" stroke="#d3cfdf"/>
+  <text x="28" y="99" text-anchor="end">10</text>
+  <path d="M36 58h400" stroke="#d3cfdf"/>
+  <text x="28" y="63" text-anchor="end">15</text>
+  <path d="M36 22h400" stroke="#d3cfdf"/>
+  <text x="28" y="27" text-anchor="end">20</text>
+  <text x="36" y="191" text-anchor="middle">5.8</text>
+  <text x="136" y="191" text-anchor="middle">5.9</text>
+  <text x="236" y="191" text-anchor="middle">6.0</text>
+  <text x="336" y="191" text-anchor="middle">6.1</text>
+  <text x="436" y="191" text-anchor="middle">6.2 s</text>
+  <path d="M36 83.06h400" stroke="#756f86" stroke-dasharray="2 3" stroke-width="1.4"/>
+  <text x="436" y="76" text-anchor="end" font-size="13">11.519</text>
+  <polyline fill="none" stroke="#ae326d" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" points="36,139.18 56,125.80 76,124.22 96,133.52 116,149.07 136,160.28 156,164.49 176,160.92 196,144.74 216,124.04 236,71.87 256,36.37 276,65.70 296,97.62 316,116.17 336,139.26 356,162.73 376,149.56 396,135.68 416,134.56 436,126.65"/>
+  <circle cx="256" cy="36.37" r="4.5" fill="#ae326d" stroke="white" stroke-width="1.5"/>
+  <polyline fill="none" stroke="#405c9e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4" points="36,139.18 56,125.80 76,124.22 96,133.12 116,148.68 136,161.76 156,158.91 176,149.32 196,128.35 216,113.00 236,93.45 256,83.78 276,87.29 296,86.58 316,99.78 336,127.66 356,157.15 376,151.03 396,135.28 416,134.16 436,126.65"/>
+  <circle cx="256" cy="83.78" r="4.5" fill="#405c9e" stroke="white" stroke-width="1.5"/>
+  <text x="269" y="43" fill="#84355f" font-weight="bold">6.02 s</text>
+</svg>
